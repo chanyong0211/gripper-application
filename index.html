@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>그리퍼 지원서 한눈에</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE work: 팀원에게 돌리는 지원서 브리핑 (지원서_문답.md 기준, make_share_html.py 가 원문을 끼움)
+   IDEA 대회 출품 설명판: 큰 CAD 그림 + 쥐는 흐름을 한 줄 노선으로 + 힘을 재는 길을 부품처럼
+   PICTURE 첫 화면은 CAD 렌더(지원서 첨부 그림), 그 아래 다섯 정거장 노선(다가가기 → 놓기)
+   COLOUR 흰 바탕, 먹색, 서보 주황(주), 패드 초록(보조), 힘·센싱 파랑(강조)
+   TYPE IBM Plex Sans KR 700 + Noto Sans KR
+   LAYOUT 노트북: 제목·결론 | 핵심 숫자 4 → 그림 전폭 → 흐름 노선 → 힘 | 옆에서 쥐기 → 물성 5칸 → 목표 9칸 → 학습·제어 | 5일 → 문제 | 팀 → 남은 일 → 원문. 폰: 한 줄 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111315);--ink:light-dark(#15171a,#e9ecef);--muted:light-dark(#5c636b,#9aa3ab);--line:light-dark(#dde1e5,#2a2f35);--soft:light-dark(#f4f6f8,#1a1d21);--acc:#e8590c;--pad:#0ca678;--blue:light-dark(#1c6fd1,#5fa3ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:700}
+h2{font-size:clamp(22px,2.4vw,27px);font-weight:700;margin-bottom:6px}
+h3{font-size:17px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(22px,3.2vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.sub{color:var(--muted);margin-bottom:16px;max-width:72ch}
+.head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 44px;align-items:end}
+.when{font-size:15px;color:var(--muted);margin-bottom:10px}
+.lede{font-size:18px;margin-top:12px;max-width:52ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{border-top:3px solid var(--c,var(--ink));padding-top:8px}
+.stat .n{font:700 clamp(30px,3.8vw,44px)/1 "IBM Plex Sans KR",sans-serif;white-space:nowrap}
+.stat .t{font-size:14px;color:var(--muted)}
+.shot{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.shot img{display:block;width:100%;height:auto}
+.cap{font-size:14px;color:var(--muted);margin-top:8px}
+.route{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:18px}
+.route::before{content:"";position:absolute;left:24px;right:24px;top:22px;height:6px;background:var(--acc);border-radius:3px}
+.stop{position:relative;padding-top:58px}
+.stop .k{position:absolute;top:0;left:0;width:50px;height:50px;border-radius:50%;background:var(--bg);border:6px solid var(--acc);display:grid;place-items:center;font:700 19px "IBM Plex Sans KR",sans-serif}
+.stop h3{font-size:18px}
+.stop p{font-size:14.5px;margin:0}
+.stop .sig{display:inline-block;margin-top:8px;font-size:13px;padding:2px 8px;border-radius:4px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px 44px;align-items:start}
+.pipe{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.1fr) 28px minmax(0,1fr);align-items:center;gap:6px;margin-top:12px}
+.arrow{font:700 22px sans-serif;color:var(--blue);text-align:center}
+.blk{border:1.5px solid var(--line);border-radius:10px;padding:12px;background:var(--bg)}
+.blk b{display:block;font-family:"IBM Plex Sans KR",sans-serif;font-size:16px;margin-bottom:4px}
+.blk span{font-size:14px;color:var(--muted);display:block}
+.blk.out{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.mot{display:grid;gap:6px}
+.mot div{border-radius:8px;padding:7px 10px;background:color-mix(in srgb,var(--acc) 15%,var(--bg));font-size:14.5px;font-weight:500}
+.truth{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.truth div{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.truth b{font-weight:600}
+.fig{background:var(--soft);border-radius:10px;padding:14px}
+.fig svg{display:block;width:100%;height:auto}
+.fig svg text{font-family:"Noto Sans KR",sans-serif;font-size:15px;fill:var(--ink)}
+.mat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:14px}
+.card{border-top:5px solid var(--c);background:var(--soft);border-radius:0 0 10px 10px;padding:12px 13px;display:grid;gap:6px;align-content:start}
+.card h3{margin:0}
+.card .ex{font-size:14px;color:var(--muted)}
+.card .hard{font-size:14.5px}
+.card .how{font-size:14.5px;font-weight:500;border-top:1px solid var(--line);padding-top:6px}
+.goals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.goal{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.goal .v{font:700 23px/1.2 "IBM Plex Sans KR",sans-serif}
+.goal .l{font-size:14px;color:var(--muted)}
+.goal.key{border:2px solid var(--blue)}
+.tiers{display:grid;gap:8px;margin-top:12px}
+.tier{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;align-items:center;border-radius:8px;padding:10px 12px;background:var(--soft)}
+.tier b{font-family:"IBM Plex Sans KR",sans-serif}
+.tier span{font-size:14.5px}
+.distil{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:14.5px}
+.distil .blk{flex:1 1 11em}
+.days{display:grid;gap:8px;margin-top:12px}
+.day{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:8px}
+.day .d{font:700 26px/1 "IBM Plex Sans KR",sans-serif;color:var(--acc)}
+.day .d small{font-size:13px;color:var(--muted);font-weight:500}
+.prob{display:grid;gap:8px;margin-top:12px}
+.prob div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:15px}
+.prob b{font-weight:600}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.team div{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.team h3{color:var(--acc)}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{white-space:nowrap;font-weight:600;background:var(--soft);width:8em}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.todo{border:2px solid var(--acc);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.todo ul{margin:6px 0 0;padding-left:20px}
+.todo li{margin-bottom:4px}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 9em;gap:12px;align-items:center;font-weight:500}
+summary .sec{font-size:13px;color:var(--muted);display:block;font-weight:400}
+.meter{display:grid;gap:3px;font-size:13px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.meter i{display:block;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter i b{display:block;height:100%;background:var(--acc)}
+.meter.over{color:light-dark(#c92a2a,#ff8787);font-weight:600}
+.meter.over i b{background:light-dark(#c92a2a,#ff8787)}
+details .body{margin-top:10px;font-size:15.5px;line-height:1.75;white-space:pre-line;max-width:78ch}
+.foot{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.v3{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px 28px;align-items:start}
+.view{position:relative;height:clamp(380px,62vh,640px);background:light-dark(#f3f5f7,#171a1d);border:1px solid var(--line);border-radius:10px;overflow:hidden;touch-action:none}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vbar{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 11px;min-height:36px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px;text-align:center;padding:16px}
+.load[hidden]{display:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:3px 8px;border-radius:4px;white-space:nowrap;z-index:3}
+.vside{display:grid;gap:12px;align-content:start}
+.vside p{margin:0}
+.exrow{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-weight:500}
+.exrow input{width:100%;accent-color:var(--acc);height:28px}
+.exrow span{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.picked{border-top:1px solid var(--line);padding-top:10px;font-size:15px;min-height:3.2em}
+.picked b{font-family:"IBM Plex Sans KR",sans-serif;font-size:17px;display:block}
+.ebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.state{font-size:13.5px;color:var(--acc);margin-right:auto}
+.editor{margin-top:10px}
+.editor textarea{width:100%;min-height:240px;font:15.5px/1.7 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical}
+.erow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.cnt{margin-right:auto;font-size:14px;font-variant-numeric:tabular-nums}
+.cnt.over{color:light-dark(#c92a2a,#ff8787);font-weight:600}
+button.save{background:var(--acc);color:#fff;border-color:var(--acc)}
+.enote{font-size:14px;color:var(--muted);margin:0 0 6px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-block:8px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.nav .wrap{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:15px;font-weight:500}
+.nav a{color:var(--ink);text-decoration:none;padding:4px 0}
+.nav a:hover{color:var(--acc)}
+section[id],div[id].anchor{scroll-margin-top:64px}
+.pipeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px;position:relative}
+.pipeline .blk{border-width:2px}
+.pipeline .blk em{display:block;font-style:normal;font-size:13px;color:var(--acc);font-weight:600;margin-bottom:2px}
+.loopback{margin-top:10px;border:2px dashed var(--acc);border-top:0;border-radius:0 0 12px 12px;padding:10px 14px 8px;font-size:14.5px;text-align:center}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.rules div{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.stack{display:flex;height:34px;border-radius:6px;overflow:hidden;margin:8px 0 6px}
+.stack span{display:block;height:100%;border-right:2px solid var(--bg)}
+.skey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px}
+.skey i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.subh{font:600 17px "IBM Plex Sans KR",sans-serif;margin:18px 0 4px}
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:8px}
+.score ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.score li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;background:var(--soft);border-radius:8px;padding:7px 10px;font-size:14.5px}
+.score li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.score .p b{color:light-dark(#2b8a3e,#69db7c)}
+.score .m b{color:light-dark(#c92a2a,#ff8787)}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.steps4 div{border-left:4px solid var(--acc);background:var(--soft);border-radius:0 8px 8px 0;padding:9px 12px;font-size:14.5px}
+.steps4 b{display:block;font-family:"IBM Plex Sans KR",sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13.5px}
+.formula{font:500 15.5px/1.7 "IBM Plex Sans KR","Noto Sans KR",sans-serif;background:var(--soft);border-radius:8px;padding:10px 14px;margin-top:8px;overflow-wrap:anywhere}
+.cmp{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px;margin-top:6px}
+.cmp i{display:block;height:12px;border-radius:3px;background:var(--line)}
+.cmp i b{display:block;height:100%;border-radius:3px;background:var(--blue)}
+.cmp span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ol.pc{margin:8px 0 0;padding-left:22px;font-size:14.5px;display:grid;gap:3px}
+.gantt{display:grid;grid-template-columns:minmax(10.5em,1.7fr) repeat(8,minmax(2.4em,1fr));gap:3px;min-width:560px;font-size:13.5px}
+.gantt div{padding:6px 4px;border-radius:4px;text-align:center}
+.gantt .h{font-weight:600;color:var(--muted)}
+.gantt .l{text-align:left;font-weight:500;padding-left:8px;background:var(--soft)}
+.gantt .l small{display:block;color:var(--muted);font-weight:400}
+.gantt .s{background:color-mix(in srgb,var(--blue) 22%,transparent)}
+.gantt .r{background:var(--acc);color:#fff;font-weight:600}
+.gantt .ev{font-size:12.5px;background:var(--soft)}
+.gkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin-top:8px}
+.gkey i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.gates{margin-top:12px}
+.gates div{display:grid;grid-template-columns:2.2em 4.6em minmax(0,1.4fr) minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding:7px 0;font-size:14.5px}
+.gates .n{font:700 17px "IBM Plex Sans KR",sans-serif;color:var(--acc)}
+.gates .w{color:var(--muted);white-space:nowrap}
+@media(max-width:900px){.pipeline{grid-template-columns:repeat(2,minmax(0,1fr))}.pipeline .blk:last-child{grid-column:1/-1}.rules,.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.head,.two,.todo,.v3{grid-template-columns:minmax(0,1fr)}.mat{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr);gap:16px}.route::before{left:22px;right:auto;top:20px;bottom:20px;width:6px;height:auto}.stop{padding:0 0 0 64px;min-height:50px}.pipe{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg)}.truth{grid-template-columns:minmax(0,1fr)}.prob div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pipeline,.rules,.steps4,.score{grid-template-columns:minmax(0,1fr)}.gates div{grid-template-columns:2em 4.2em minmax(0,1fr)}.gates div span:last-child{grid-column:3}}
+@media(max-width:520px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.goal:last-child{grid-column:1/-1}.mat{grid-template-columns:minmax(0,1fr)}.tier{grid-template-columns:minmax(0,1fr);gap:2px}th{width:6em}table{font-size:14px}th,td{padding:7px 8px}summary{grid-template-columns:minmax(0,1fr) 6.5em}}
+</style>
+
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a href="#model">3D</a><a href="#grasp">쥐는 법</a><a href="#goals">성능 목표</a><a href="#learn">학습 과정</a><a href="#plan">8주 일정</a><a href="#answers">지원서 원문</a></div></nav>
+
+<div class="band"><div class="wrap head">
+  <div>
+    <p class="when">2027 MOBIS Robotics Challenge 지원서, 12월 1일 기준. 접수 마감은 12월 4일(금) 17시입니다.</p>
+    <h1>그리퍼 지원서 한눈에</h1>
+    <p class="lede">MIDAS Hand를 바탕으로 한 네 손가락 손입니다. 힘 센서 없이 모터 전류로 손끝 힘을 재고, 강화학습으로 다섯 가지 물성을 손 하나로 잡습니다.</p>
+  </div>
+  <div class="stats">
+    <div class="stat" style="--c:var(--acc)"><div class="n">13개</div><div class="t">구동 관절 (엄지 4 · 손가락 6 · 벌림 3)</div></div>
+    <div class="stat" style="--c:var(--blue)"><div class="n">센서 0</div><div class="t">힘·촉각 센서 없이 모터 전류로 힘 측정</div></div>
+    <div class="stat" style="--c:var(--blue)"><div class="n">0.3 N</div><div class="t">손끝 힘 추정 오차 목표</div></div>
+    <div class="stat" style="--c:var(--pad)"><div class="n">90 %</div><div class="t">물성별 20회 중 18회 이상 성공 목표</div></div>
+  </div>
+</div></div>
+
+<div class="band anchor" id="model" style="padding-top:0"><div class="wrap v3">
+  <div class="view" id="view">
+    <div class="vbar"><button type="button" data-cam="palm">손바닥 쪽</button><button type="button" data-cam="back">손등 쪽</button><button type="button" data-cam="side">옆</button><button type="button" id="reset">처음으로</button></div>
+    <div class="load" id="load">3D 모델을 불러오는 중입니다 (약 12 MB)</div>
+    <div class="tip" id="tip" hidden></div>
+  </div>
+  <div class="vside">
+    <h2 style="margin:0">그리퍼 3D</h2>
+    <p>끌어서 돌리고, 휠이나 두 손가락으로 확대합니다. 부품을 누르면 이름이 나옵니다.</p>
+    <label class="exrow" for="explode">분해<input type="range" id="explode" min="0" max="100" value="0"><span id="exv">0 %</span></label>
+    <div class="legend" id="legend"></div>
+    <div class="picked" id="picked">부품을 누르면 여기에 나옵니다.</div>
+    <p class="cap" style="margin:0">지금 설계(v5, 부품 277개): MIDAS 공개 CAD에 손끝 TPU 패드 자리와 손가락 모듈 빠른 교체 손바닥을 넣은 모양 확인용 모델입니다. 지원서에 첨부한 그림은 <a href="cad_v4.png">여기</a>에서 봅니다.</p>
+  </div>
+</div></div>
+
+<div class="band anchor" id="grasp" style="padding-top:0"><div class="wrap">
+  <h2>쥐는 흐름: 다섯 단계, 물체마다 따로 설정하지 않음</h2>
+  <p class="sub">당일 공개 물체도 같은 흐름으로 잡습니다. 파란 칸은 그 단계에서 읽는 신호입니다.</p>
+  <div class="route">
+    <div class="stop"><div class="k">1</div><h3>다가가기</h3><p>손바닥을 세워 옆에서 물성에 맞는 예비 자세를 잡고, 잡기 전에 탁자를 눌러 전류 힘을 보정합니다.</p><span class="sig">패드 눌림</span></div>
+    <div class="stop"><div class="k">2</div><h3>닿음 감지</h3><p>천천히 닫다가 전류와 위치 오차가 함께 뛰면 닿았다고 봅니다.</p><span class="sig">전류 + 위치 오차</span></div>
+    <div class="stop"><div class="k">3</div><h3>조이기</h3><p>눌린 양으로 물체가 무른 정도를 읽어 목표 힘을 정하고, 모든 관절로 함께 조입니다.</p><span class="sig">손끝 힘 추정</span></div>
+    <div class="stop"><div class="k">4</div><h3>옮기기</h3><p>팔이 움직이는 동안 무게 변화를 읽어 미끄러지기 전에 더 조입니다.</p><span class="sig">벌림 서보 전류</span></div>
+    <div class="stop"><div class="k">5</div><h3>놓기</h3><p>전류 한계를 낮춰 놓습니다. 오래 쥘 때는 온도를 읽어 과열 전에 한계를 낮춥니다.</p><span class="sig">전류 한계 · 온도</span></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap two">
+  <section>
+    <h2>힘을 재는 법: 센서 대신 모터 전류</h2>
+    <p class="sub">손가락마다 세 모터의 전류를 관절 기하로 합치고, 마찰과 연동 오차는 작은 학습 모델이 고칩니다.</p>
+    <div class="pipe">
+      <div class="mot"><div>뿌리 관절 전류</div><div>가운데 관절 전류</div><div>벌림 관절 전류</div></div>
+      <div class="arrow">→</div>
+      <div class="blk"><b>관절 기하로 합친 계산값</b><span>+ 힘 추정 학습기: 전류·위치 오차 이력(0.2초)으로 마찰·연동 오차를 고침</span></div>
+      <div class="arrow">→</div>
+      <div class="blk out"><b>손끝 힘 3축</b><span>손끝 패드로 닿을 때만 믿음</span></div>
+    </div>
+    <div class="truth">
+      <div><b>학습 정답</b><br>시뮬레이션 접촉력과, 강성을 아는 TPU 패드로 탁자를 누를 때의 눌림</div>
+      <div><b>실물 보정표</b><br>무게를 아는 추와 패드 눌림으로 전류–손끝 힘 관계를 잼</div>
+    </div>
+  </section>
+  <section>
+    <h2>왜 옆에서 쥐나</h2>
+    <div class="fig">
+      <svg viewBox="0 0 420 230" role="img" aria-label="손바닥을 세워 옆에서 쥔 그림: 손가락 셋이 가로로 뻗고 위아래로 쌓여 있으며, 물체 무게가 아래로 걸려 손가락 벌림 방향과 같음">
+        <rect x="18" y="34" width="92" height="150" rx="18" fill="#c7ccd3"/>
+        <g fill="#e8590c">
+          <rect x="104" y="44" width="150" height="30" rx="12"/><rect x="104" y="94" width="160" height="30" rx="12"/><rect x="104" y="144" width="150" height="30" rx="12"/>
+        </g>
+        <g fill="#0ca678"><rect x="246" y="44" width="16" height="30" rx="6"/><rect x="256" y="94" width="16" height="30" rx="6"/><rect x="246" y="144" width="16" height="30" rx="6"/></g>
+        <rect x="276" y="40" width="58" height="140" rx="10" fill="#8aa1b8"/>
+        <g fill="#1c6fd1"><rect x="96" y="40" width="26" height="38" rx="6"/><rect x="96" y="90" width="26" height="38" rx="6"/><rect x="96" y="140" width="26" height="38" rx="6"/></g>
+        <line x1="364" y1="70" x2="364" y2="168" stroke="#1c6fd1" stroke-width="5"/><path d="M352 160 L364 184 L376 160 Z" fill="#1c6fd1"/>
+        <text x="384" y="120">무게</text>
+        <text x="22" y="210">손바닥(세움)</text><text x="160" y="210">손가락 3개 + 패드</text><text x="290" y="24">물체</text>
+      </svg>
+    </div>
+    <p class="cap" style="font-size:15px;color:var(--ink)">손바닥을 세워 옆에서 쥐면 무게(아래)가 손가락이 벌어지는 방향과 같아서, 손가락 뿌리의 벌림 서보(파란 칸) 전류에 바로 나타납니다. 위에서 쥐면 무게가 굽힘 방향으로만 걸려 벌림 서보로는 읽을 수 없습니다. 케이블은 예외로 손끝을 바닥 쪽으로 쓸어 넣습니다.</p>
+  </section>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>물성별 예상 물체와 잡는 법</h2>
+  <div class="mat">
+    <div class="card" style="--c:#495057"><h3>강체</h3><div class="ex">건전지, 페트병 뚜껑, 볼트·너트</div><div class="hard">미끄럽고 닿는 면이 좁음. 바닥 물체는 손끝이 바닥에 부딪히기 쉬움</div><div class="how">엄지와 검지로 집기</div></div>
+    <div class="card" style="--c:#0ca678"><h3>유연체</h3><div class="ex">스펀지, 휴지 뭉치, 천</div><div class="hard">모양이 변해 닿음 판단이 어렵고, 위치로 조이면 계속 눌려 들어감</div><div class="how">네 손가락으로 감싸기</div></div>
+    <div class="card" style="--c:#1c6fd1"><h3>케이블 하네스</h3><div class="ex">충전 케이블, 자동차 와이어 하네스</div><div class="hard">늘어지고 바닥에 붙어 있으며, 커넥터와 전선 굵기 차이가 큼</div><div class="how">손가락을 편 채 손끝을 바닥 쪽으로 쓸어 넣기</div></div>
+    <div class="card" style="--c:#e8590c"><h3>취성물</h3><div class="ex">감자칩, 과자, 계란</div><div class="hard">깨지는 힘 바로 아래의 좁은 범위에서 쥐어야 함</div><div class="how">엄지와 검지로 집기, 눌린 양으로 목표 힘</div></div>
+    <div class="card" style="--c:#868e96"><h3>당일 공개</h3><div class="ex">미리 알 수 없음</div><div class="hard">물체마다 따로 맞춰 둘 수 없음</div><div class="how">같은 흐름, 작은 힘부터 미끄러지지 않을 때까지</div></div>
+  </div>
+</div></div>
+
+<div class="band anchor" id="goals" style="padding-top:0"><div class="wrap">
+  <h2>성능 목표 9개</h2>
+  <p class="sub">키트 액추에이터를 XM335급으로 가정한 값입니다. 파란 테두리는 힘 측정과 직접 이어진 목표입니다.</p>
+  <div class="goals">
+    <div class="goal"><div class="v">5종 + 당일</div><div class="l">파지 가능 물체, 그리퍼 교체 없이</div></div>
+    <div class="goal"><div class="v">18 / 20회</div><div class="l">물성별 파지 성공률 (90 %)</div></div>
+    <div class="goal key"><div class="v">0.3 N 이하</div><div class="l">손끝 힘 추정 오차</div></div>
+    <div class="goal"><div class="v">1 kg · 200 g</div><div class="l">최대 파지 무게 (감싸 쥐기 · 손끝 집기)</div></div>
+    <div class="goal"><div class="v">100 mm 이상</div><div class="l">최대 개구 폭</div></div>
+    <div class="goal"><div class="v">1초 이하</div><div class="l">개폐 1사이클</div></div>
+    <div class="goal key"><div class="v">60초</div><div class="l">파지 유지, 놓침 없음</div></div>
+    <div class="goal"><div class="v">1,000회</div><div class="l">연속 동작, 고장 없음</div></div>
+    <div class="goal"><div class="v">5분 이내</div><div class="l">손가락 모듈 교체 (나사 2개를 풀고 밀어 빼는 구조)</div></div>
+  </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>구조 한눈에</h2>
+  <div class="scroll"><table>
+    <tr><th>바탕</th><td>MIDAS Hand(arXiv 2607.14487). 손가락 4개, 다이나믹셀 XM335 직결, 끝 관절 링크 연동</td></tr>
+    <tr><th>손가락</th><td>엄지 1 + 손가락 3, 구동 관절 13개(엄지 4 + 손가락 3 × 2 + 벌림 3), 모두 하나의 통신 버스</td></tr>
+    <tr><th>끝 관절</th><td>교차 4절 링크로 가운데 관절에 연동. 모터 하나로 두 관절이 사람 손가락처럼 함께 굽음</td></tr>
+    <tr><th>벌림</th><td>손가락마다 서보 직결. 옆에서 쥔 물체의 무게를 각 벌림 서보 전류로 읽음</td></tr>
+    <tr><th>전달</th><td>모터 밖에 기어 없음. 액추에이터 직결과 링크만으로 힘을 전달</td></tr>
+    <tr><th>손끝 패드</th><td>MIDAS 촉각 센서 자리(손가락 15 × 20 × 10 mm, 엄지 약 31 × 31 × 22 mm)에 TPU 95A 판스프링 패드(폭 10 · 길이 8 mm 판 4개, 두께 1.3–1.4 mm, 약 1100–1400 N/m). 전자저울과 디지털 노기스로 재서 확정</td></tr>
+    <tr><th>MIDAS와 다른 점</th><td>손끝 촉각 센서(283점) 대신 강성을 아는 패드 + 모터 전류로 힘 측정(Current as Touch, arXiv 2607.03529)</td></tr>
+    <tr><th>모듈</th><td>손가락은 각각 독립 모듈이라 나사 2개를 풀고 밀어 빼면 갈아 끼울 수 있고, 지급 액추에이터 수에 맞춰 손가락 수를 조절</td></tr>
+  </table></div>
+</div></div>
+
+<div class="band anchor" id="learn" style="padding-top:0"><div class="wrap">
+  <h2>학습 과정: 시뮬레이션에서 선생을 키워 학생으로 옮김</h2>
+  <p class="sub">학습 데이터는 모두 시뮬레이션에서 만들고, 실물에서는 재기와 시험만 합니다. 모델은 논문에서 널리 쓰는 표준 모델을 공식 설정 그대로 쓰고, 입력과 출력의 크기만 바꿉니다.</p>
+  <div class="pipeline">
+    <div class="blk"><em>1 · 1–2주</em><b>시뮬레이션 장면</b><span>mjlab(MuJoCo Warp), GPU에서 환경 4,096개. 팔 + 손 13관절 + 손끝 패드 + 탁자·물체</span></div>
+    <div class="blk"><em>2 · 2–5주</em><b>선생 정책</b><span>rsl_rl PPO. 시뮬레이션의 실제 접촉력까지 보고 들기·옮기기를 배움</span></div>
+    <div class="blk"><em>3 · 4–6주</em><b>성공 궤적 기록</b><span>성공한 궤적만, 물성별 1,000개. 옆 카메라 깊이로 점구름을 함께 저장</span></div>
+    <div class="blk"><em>4 · 4–6주</em><b>학생 정책 (DP3)</b><span>점구름 · 관절 각 · 전류 이력만 보고 따라 함. 실물에서 볼 수 있는 값만 씀</span></div>
+    <div class="blk out"><em>5 · 7주</em><b>실물</b><span>ROS 2 노드: 카메라 → 점구름 → DP3 → 팔·손. 규칙 흐름과 성공률 비교</span></div>
+  </div>
+  <div class="loopback">실물에서 어긋난 값(모터 응답·마찰, 물체, 카메라 위치·잡음)을 재서 시뮬레이션을 고치고, 그날 밤 선생과 학생을 이어서 다시 학습합니다.</div>
+  <div class="rules">
+    <div><b>센서는 카메라뿐</b><br>RGBD 카메라 1대를 탁자 옆에 고정. 촉각·힘·토크 센서 없음</div>
+    <div><b>실물에서 읽는 값</b><br>카메라 영상, 관절 위치, 모터 전류, 온도</div>
+    <div><b>시뮬레이션 전용 값</b><br>손끝 접촉력, 손–탁자 충돌. 점수·종료·선생 관측에만 씀</div>
+  </div>
+
+  <div class="two" style="margin-top:22px">
+    <section>
+      <p class="subh">선생 정책: 무엇을 보고 무엇을 내나</p>
+      <p style="font-size:14.5px;margin:0">관측 159개 (critic은 물체 질량·마찰·깨짐 힘과 무작위화 값을 더 봄)</p>
+      <div class="stack" id="obsbar"></div><div class="skey" id="obskey"></div>
+      <p style="font-size:14.5px;margin:14px 0 0">행동 32개, 50 Hz</p>
+      <div class="stack" id="actbar"></div><div class="skey" id="actkey"></div>
+      <p class="subh">점수 (시작 값)</p>
+      <div class="score">
+        <ul class="p"><li>다가가기: 손바닥–물체 거리<b>+1.0</b></li><li>들기: 탁자 위 높이<b>+2.0</b></li><li>옮기기: 물체–목표 거리<b>+2.0</b></li><li>힘 범위: 손끝 힘이 목표 범위 안<b>+1.0</b></li></ul>
+        <ul class="m"><li>힘 초과<b>−2.0</b></li><li>관절 한계 넘음<b>−10</b></li><li>관절 속도 (커리큘럼으로 키움)<b>−0.01 → −1</b></li><li>행동 급변<b>−0.01</b></li><li>발열: 전류² 합<b>−0.001</b></li></ul>
+      </div>
+      <p class="cap">종료: 10초, 물체 떨어뜨림, 취성물 깨짐, 손이 탁자에 10 N 넘게 부딪힘. 모델: MLP 512–256–128, PPO(mjlab 예제 설정), 첫 학습 5,000회.</p>
+    </section>
+    <section>
+      <p class="subh">커리큘럼: 지난 2,000회 성공률 80 %를 넘으면 다음 단계</p>
+      <div class="steps4">
+        <div><b>1 큰 강체</b>5–10 cm, 들기만, 힘 범위 넓게</div>
+        <div><b>2 작은 강체</b>1.5–5 cm, 목표 위치로 옮기기</div>
+        <div><b>3 취성물</b>깨짐 힘을 단계마다 낮춤, 힘 범위 좁게</div>
+        <div><b>4 유연체·케이블</b>물성별 힘 범위</div>
+      </div>
+      <p class="subh">무작위화: 실물과의 차이를 미리 넓게 겪게 함</p>
+      <div class="chips"><span>손끝 마찰 0.3–1.5</span><span>물체 마찰 0.3–1.2</span><span>물체 질량 ×0.5–2</span><span>물체 크기 ×0.8–1.2</span><span>kp·토크 한계 ±20 %</span><span>모터마다 ±10 %</span><span>관절 마찰·백래시·지연 ±20 %</span><span>Kt ±10 %</span><span>패드 강성 ±20 %</span><span>관절 잡음 ±0.01 rad</span><span>옮기는 중 물체 밀기</span></div>
+      <p class="subh">힘 추정기: 계산식 + 학습 보정</p>
+      <div class="formula">τ = Kt·I − 마찰 − 중력 토크 → F = (J(q)ᵀ)⁻¹·τ (패드 중심, 4절 연동 포함)<br>F = F<sub>계산식</sub> + ΔF<sub>학습</sub> (MLP 256–256, 세 모터의 0.2초 전류·위치 오차 이력)</div>
+      <p class="cap">정답: 시뮬레이션은 패드에 걸린 실제 접촉력, 실물은 탁자 누르기(닿은 뒤 더 굽힌 만큼 × 패드 강성). 관문: 학습에 안 쓴 자세에서 0.3 N 이하. 패드로 닿을 때만 믿고, 마디로 감쌀 때는 전류 한계로만 관리합니다.</p>
+    </section>
+  </div>
+
+  <div class="two" style="margin-top:10px">
+    <section>
+      <p class="subh">학생 정책 (DP3): 실물에 올라가는 정책</p>
+      <p style="font-size:14.5px;margin:0">입력: 점구름 512점(로봇 바닥 좌표 xyz) + 로봇 상태 166(팔 6, 손 13, 손 전류 최근 10프레임 130, 추정 손끝 힘 12, 목표 위치 3, 목표 힘 범위 2), 2스텝. 출력: 16스텝을 예측해 앞 8스텝(0.16초)을 실행, 한 스텝 = 손목 목표 자세 9 + 손 목표 각 13 + 손 전류 한계 13.</p>
+      <p class="cap">모델은 DP3 공식 설정 그대로(점 인코더 + 1D U-Net 확산, DDIM 추론 10단계). 0.16초마다 한 번 추론하면 되므로 초당 6.25회면 충분합니다(논문 12.7 FPS). 쥐는 힘은 모터 전류 한계가 실시간으로 지켜, 열린 루프 0.16초에도 힘이 튀지 않습니다. 학생이 자주 실패하는 상태는 선생 행동을 받아 다시 학습합니다(DAgger 한두 번).</p>
+    </section>
+    <section>
+      <p class="subh">점구름 만들기: 시뮬레이션과 실물에 같은 코드</p>
+      <ol class="pc"><li>고정 카메라 깊이(실물 카메라의 내부 변수·해상도·손–눈 보정 위치로 렌더링)</li><li>최소·최대 거리 밖과 구멍은 무효, 실측한 깊이 잡음</li><li>픽셀 + 깊이 → 로봇 바닥 좌표 점</li><li>탁자 높이 + 1 cm 아래 점 지우기</li><li>로봇 몸 지우기(같은 MJCF를 현재 관절 각으로 렌더링해 1 cm 안 픽셀 제거)</li><li>작업 공간 상자로 자르고 최원점 샘플링으로 512점</li></ol>
+      <div class="cmp"><span>로봇 안 지움</span><i><b style="width:82%"></b></i><span>0.82</span></div>
+      <div class="cmp"><span>로봇 지움</span><i><b style="width:97%"></b></i><span>0.97</span></div>
+      <p class="cap">물체 마스크 IoU(분할 정보 대비). 로봇 몸을 지우지 않으면 손가락이 물체로 잡힙니다. 탁자를 3D로 되돌린 높이 오차는 최대 1.2 mm. 시뮬레이션에서는 카메라 위치를 ±2 cm, ±2° 흔듭니다.</p>
+    </section>
+  </div>
+
+  <p class="subh" style="margin-top:22px">학습 관문</p>
+  <div class="gates" id="gates"></div>
+</div></div>
+
+<div class="band anchor" id="plan" style="padding-top:0"><div class="wrap">
+  <h2>8주 일정: 6주는 실물 없이, 7주차 제작 주간에 실물</h2>
+  <p class="sub">2027-01-04(월)을 1주차로 잡은 개발 로드맵입니다. 선발 뒤 공개되는 모터·매니퓰레이터 모형을 1주차에 시뮬레이션에 넣고, 손 설계·제어 프로그램·학습을 거기서 끝냅니다.</p>
+  <div class="scroll" style="border:0"><div class="gantt" id="gantt"></div></div>
+  <div class="gkey"><span><i style="background:color-mix(in srgb,var(--blue) 22%,transparent)"></i>실물 없이 (시뮬레이션·CAD·프로그램)</span><span><i style="background:var(--acc)"></i>실물</span><span>7주차 학습은 실물에서 잰 값으로 시뮬레이션에서 다시 학습</span></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap two">
+  <section>
+    <h2>제어: 세 층으로 나눔</h2>
+    <div class="tiers">
+      <div class="tier"><b>상태 기계</b><span>위층에서 다가가기부터 놓기까지 순서를 정함</span></div>
+      <div class="tier"><b>학습 정책</b><span>그 사이 판단. 관절마다 목표 각과 전류 한계를 함께 정함</span></div>
+      <div class="tier"><b>전류 기반 위치 제어</b><span>아래층에서 13개 관절을 움직임</span></div>
+    </div>
+    <p class="cap">규칙 흐름(자세 → 닿음 → 정한 힘으로 조이기)은 기준선이자 대체 수단입니다. 4주차에 학습이 관문 2를 넘지 못하면 규칙 흐름을 본선 기본으로 바꿉니다. 시뮬레이션에는 액추에이터마다 잰 정지·운동 마찰, 백래시, 응답 지연, 속도에 따른 토크 변화를 넣습니다.</p>
+  </section>
+  <section>
+    <h2>본선 5일</h2>
+    <p class="sub" style="margin-bottom:0">1월에 지급 모델을 넣은 시뮬레이션으로 CAD, 제어 코드, 학습 정책을 준비하고, 5일은 조립과 시험에 씁니다.</p>
+    <div class="days">
+      <div class="day"><div class="d">1<small>일</small></div><div>액추에이터가 모델과 맞는지 응답, 전류–토크, 마찰, 발열로 확인하고 그리퍼 조립</div></div>
+      <div class="day"><div class="d">2<small>일</small></div><div>매니퓰레이터에 달아 카메라와 힘 추정 보정</div></div>
+      <div class="day"><div class="d">3<small>일</small></div><div>정책을 실물에서 처음 시험, 어긋난 값을 시뮬레이션에 반영해 밤사이 재학습</div></div>
+      <div class="day"><div class="d">4<small>일</small></div><div>재학습한 정책과 규칙 기반 제어 시험</div></div>
+      <div class="day"><div class="d">5<small>일</small></div><div>물성별 성공률과 힘 오차 측정, 발표 준비</div></div>
+    </div>
+  </section>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap two">
+  <section>
+    <h2>예상 문제와 대응</h2>
+    <div class="prob">
+      <div><b>액추에이터가 커서 손가락에 안 들어감</b><span>모터를 손바닥에 두고 링크를 늘려 연결</span></div>
+      <div><b>3D 출력 링크의 핀 유격·마모</b><span>금속 핀으로 줄이고, 켤 때마다 자동 원점으로 보정</span></div>
+      <div><b>TPU 패드가 닳거나 강성이 바뀜</b><span>같은 설정의 예비 패드로 갈고 탁자 누르기로 다시 보정</span></div>
+      <div><b>기어 마찰로 전류 힘 추정이 흔들림</b><span>항상 같은 방향으로 조여 들어가 마찰 영향을 일정하게</span></div>
+      <div><b>시뮬레이션과 실물 전류가 어긋남</b><span>같은 명령으로 비교해 모델을 고치고 다시 학습</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>팀과 요청</h2>
+    <div class="team" style="grid-template-columns:minmax(0,1fr)">
+      <div><h3>기구</h3>MIDAS 기반 손가락 모듈과 손바닥, 4절 링크, TPU 패드와 받침, 3D 출력과 조립, 모듈 접속부</div>
+      <div><h3>제어</h3>액추에이터 마찰·백래시·지연과 패드 힘–눌림 측정, 전류–손끝 힘 보정표, 닿음 감지와 조이기, 시뮬레이션 모델과 강화학습</div>
+      <div><h3>통합</h3>액추에이터 통신과 전원 배선, 매니퓰레이터 연결 소프트웨어, 상태 기계, 상태 표시·기록, 시뮬레이션–실물 비교 시험 환경</div>
+    </div>
+    <p class="cap" style="margin-top:12px">주최 측 요청: 3D 프린터와 PLA·TPU 필라멘트, 금속 핀, 소형 베어링, 나사 · 전자저울이나 푸시풀 게이지 · 액추에이터 사양서, 외형 CAD, 시뮬레이션 모델과 매니퓰레이터 장착 규격·통신 방식 사전 공유 · 예비 액추에이터 1–2개</p>
+  </section>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <div class="todo">
+    <div><h2>마감 전 남은 일</h2><ul>
+      <li>간이 그리퍼 영상 과제: YouTube 링크, 사용 재료, 시연 물체, 전체 무게</li>
+      <li>팀원 이름을 넣을지 (팀원별 담당 칸)</li>
+      <li>개인정보 공개 동의, 증빙 서류 ZIP (팀원별 폴더 번호_이름, 재학·성적증명서 PDF)</li></ul></div>
+    <div><h2>주최 측에 미리 물을 것</h2><ul>
+      <li>MIDAS 공개 설계(CERN-OHL-P)를 바탕으로 해도 되는지</li>
+      <li>본선 전 손가락 모듈 시제품 시험이 "기존 결과물 출품 불가"에 걸리는지</li>
+      <li>원격조종 허용 여부, 외부 조종 장비(MANUS 글러브) 사용 가능 여부</li>
+      <li>미리 출력한 TPU 패드를 가져가도 되는지</li></ul></div>
+  </div>
+</div></div>
+
+<div class="band anchor" id="answers" style="padding-top:0"><div class="wrap">
+  <h2>지원서 원문</h2>
+  <p class="sub">제출할 답입니다. 막대는 글자 수 한도(공백 포함) 대비 쓴 양입니다.</p>
+  
+  <details data-k="motive-1" data-lim="500"><summary><span><span class="sec">지원동기 및 목표 1</span>본 경진대회에 지원한 동기</span><span class="meter"><span><span class="mn">451</span> / 500자</span><i><b style="width:90.2%"></b></i></span></summary><div class="body">저희 팀원들은 로보티즈 근무와 마트 환경 휴머노이드 챌린지를 각자 경험하며, 시뮬레이션에서 학습한 동작을 실물로 옮기는 sim2real과 모양·무게·물성이 제각각인 비정형 물체의 파지를 고민해 왔습니다. 특히 마트 환경 챌린지에서 컵라면처럼 얇고 무른 용기를 잡을 때, 힘이 조금만 넘쳐도 찌그러지고 모자라면 미끄러졌습니다. 처음에는 이를 제어 단에서 풀려 했지만, 손이 지금 얼마의 힘을 내는지 정확히 알 수 없는 구조에서는 제어만으로 넘기 어려웠고, 하드웨어 단계부터 힘 추정을 고려한 설계가 필요하다는 데 공감하게 되었습니다. 산업 현장에 들어갈 휴머노이드 손이 마주한 문제를 현대모비스가 제공하는 액추에이터로 직접 풀어 볼 수 있다는 점도 지원 이유 중 하나입니다. 또한 그리퍼 기구, 제어, 통합 각 분야에서 실무에 쓰이는 최신 기법을 익히고 결과로 검증하며 전공 지식을 깊게 하고자 지원했습니다.</div></details>
+  <details data-k="motive-2" data-lim="300"><summary><span><span class="sec">지원동기 및 목표 2</span>도전하고 싶은 것과 이루고자 하는 목표</span><span class="meter"><span><span class="mn">298</span> / 300자</span><i><b style="width:99.3%"></b></i></span></summary><div class="body">다섯 가지 물성을 그리퍼 하나로 교체 없이 모두 잡는 것이 목표입니다. 구동 관절마다 모터를 두어 물체 모양에 맞게 자세를 잡고, 힘 센서 없이 모터 전류와 위치 오차의 이력으로 쥐는 힘을 추정하는 학습 모델을 만들겠습니다. 동력은 기어 대신 링크로 전달해 충격에 강하게 하고, 구동부를 모듈화해 빠르게 교체하겠습니다. 이를 하나의 시스템으로 통합하고, 시뮬레이션에서는 명령한 토크가 그대로 손끝 힘이 되지만 실물에서는 기어 마찰과 백래시로 덜 나오는 차이를 같은 명령에서 재어 sim2real 간극이 줄었음을 수치로 확인하겠습니다.</div></details>
+  <details data-k="task-1" data-lim="800"><summary><span><span class="sec">과제 이해 1</span>물성별 예상 물체와 잡을 때 어려운 점</span><span class="meter"><span><span class="mn">788</span> / 800자</span><i><b style="width:98.5%"></b></i></span></summary><div class="body">본선은 제공되는 매니퓰레이터에 그리퍼를 달아 물체를 집어 옮기는 미션으로 예상합니다. 강체로는 건전지, 페트병 뚜껑, 볼트·너트처럼 작고 단단한 부품이 예상됩니다. 표면이 미끄럽고 닿는 면이 좁아 손끝 위치가 조금만 어긋나도 놓치며, 바닥에 놓인 물체를 집을 때는 손끝이 바닥에 부딪히기 쉽습니다. 유연체는 스펀지, 휴지 뭉치, 천 등으로, 쥐는 동안 모양이 변해 언제 닿았는지 판단하기 어렵고, 위치 기준으로 조이면 계속 눌려 들어가 쥐는 힘이 정해지지 않습니다. 케이블 하네스는 충전 케이블이나 커넥터가 달린 자동차 와이어 하네스로, 가늘고 늘어져 잡는 위치마다 모양이 바뀌고 바닥에 붙어 있어 손끝을 밑으로 넣기 어렵습니다. 커넥터와 전선의 굵기 차이도 커서 한 자세로 잡기 어렵습니다. 취성물은 감자칩, 과자, 계란처럼 깨지는 힘 바로 아래의 좁은 범위에서 쥐어야 하는 물체입니다. 기어 마찰 때문에 힘이 덜 나오거나 늦게 나오면 깨지거나 놓치게 되며, 실제로 컵라면 용기를 잡을 때 같은 문제를 겪었습니다. 당일 공개 물체는 미리 맞춰 둘 수 없으므로, 물체마다 따로 설정하지 않고 자세 맞추기, 닿음 감지, 정한 힘으로 조이기의 같은 흐름으로 대응해야 합니다. 또한 옮기는 동안에는 팔의 가속으로 물체가 미끄러지거나 흔들리므로 쥔 힘을 유지해야 합니다. 이처럼 물성마다 필요한 힘의 범위가 크게 달라, 그리퍼 하나가 작은 힘부터 큰 힘까지 정확히 내야 합니다. 따라서 학습 단계에서부터 이러한 물체들을 잡으며 접촉과 힘을 감지하고, 필요한 힘을 정확히 내도록 하는 것이 가장 중요하다고 판단합니다.</div></details>
+  <details data-k="design-1" data-lim="800"><summary><span><span class="sec">설계 방향 1</span>그리퍼의 구조와 작동 원리</span><span class="meter"><span><span class="mn">784</span> / 800자</span><i><b style="width:98.0%"></b></i></span></summary><div class="body">저희 그리퍼는 공개 다관절 손인 MIDAS Hand를 바탕으로 한 엄지 1개와 손가락 3개의 네 손가락 손입니다. 구동 관절마다 액추에이터를 하나씩 두고, 모터 밖에는 기어 없이 액추에이터 직결과 링크로만 힘을 전달해 기어 마찰과 백래시를 줄입니다. 손가락마다 뿌리 관절과 가운데 관절에 모터가 있고, 끝 관절은 교차 4절 링크로 가운데 관절에 연동되어 모터 하나로 두 관절이 사람 손가락처럼 함께 굽습니다. 링크로 묶인 관계는 기하로 정확히 계산되므로 시뮬레이션에 그대로 넣을 수 있습니다. 벌림도 손가락마다 서보를 직결해, 손바닥을 세워 옆에서 쥔 물체의 무게를 각 벌림 서보 전류로 읽습니다. 구동 관절은 엄지 4개, 손가락 6개, 벌림 3개의 13개입니다. MIDAS가 손끝에 붙인 촉각 센서 자리에는 강성을 미리 잰 TPU 판스프링 패드를 넣어, 힘 센서 없이 모터 전류로 잰 힘을 패드 눌림으로 보정합니다. 작동은 네 단계입니다. 먼저 물체 모양에 맞게 각 관절의 자세를 잡고 다가간 뒤, 모터 전류와 위치 오차가 함께 커지는 순간을 닿음으로 판단합니다. 조일 때는 강화학습 정책이 모든 관절을 함께 움직이고, 손가락마다 세 모터 전류를 관절 기하로 합쳐 손끝 힘을 구합니다. 이 값은 미리 잰 보정표로 바꾸고, 단단한 면을 누를 때의 패드 눌림으로 그 자리에서 다시 맞춥니다. 옮기는 동안에는 벌림 서보 전류로 무게 변화를 읽어 미끄러지기 전에 더 조입니다. 손가락은 각각 독립된 모듈로 나사 2개를 풀고 밀어 빼면 갈아 끼울 수 있어, 지급 액추에이터 수에 맞춰 손가락 수를 조절합니다.</div></details>
+  <details data-k="design-2" data-lim="400"><summary><span><span class="sec">설계 방향 2</span>시중의 다른 그리퍼와 다른 점</span><span class="meter"><span><span class="mn">370</span> / 400자</span><i><b style="width:92.5%"></b></i></span></summary><div class="body">시중의 전동 그리퍼는 모터 전류로 쥐는 힘의 상한만 정하거나, 정확한 힘을 알려면 힘·토크 센서나 촉각 센서를 따로 달아야 해 비싸고 충격에 약합니다. 저희는 별도 센서 없이 모터 전류로 쥐는 힘을 잽니다. 강화학습 정책이 모든 관절을 함께 움직여 쥐고, 손가락마다 세 모터 전류를 관절 기하로 합친 계산값에 전류와 위치 오차의 이력으로 마찰·연동 오차를 고치는 작은 학습 모델을 더해 손끝 힘을 구합니다. 학습 정답은 시뮬레이션 접촉력과, 강성을 아는 TPU 판스프링 패드로 탁자를 누를 때의 눌림에서 얻어 실물에서도 힘 센서 없이 만듭니다. 손끝 패드로 쥘 때는 눌린 양으로 물체가 무른 정도를 읽어 알맞은 힘을 정하고, 패드는 닿는 순간 힘 튐도 줄입니다.</div></details>
+  <details data-k="design-4" data-lim="500"><summary><span><span class="sec">설계 방향 4</span>액추에이터를 지급받는다면 어떻게 활용할 계획인가요?</span><span class="meter"><span><span class="mn">461</span> / 500자</span><i><b style="width:92.2%"></b></i></span></summary><div class="body">지급받은 액추에이터는 구동 관절 13개에 하나씩 직결합니다. 손가락 모듈마다 뿌리·가운데 관절용 2개와 벌림용 1개, 엄지 4개를 두고, 모두 하나의 통신 버스로 묶어 위치와 전류를 한 번에 읽고 씁니다. 모든 관절은 목표 위치와 전류 한계를 함께 주는 전류 기반 위치 제어로 움직이고, 두 값은 강화학습 정책이 관절마다 함께 정합니다. 벌림 서보 전류는 손가락이 옆으로 받는 무게를 읽는 데 씁니다. 로보티즈에서 휴머노이드 관절 마찰을 실측해 시뮬레이션에 반영해 본 경험을 살려, 제작 초기에는 액추에이터마다 정지·운동 마찰, 백래시, 응답 지연, 속도에 따른 토크 변화를 측정해 시뮬레이션 모델에 넣고, 무게를 아는 추와 손끝 패드 눌림으로 전류와 손끝 힘의 관계를 재어 보정표를 만듭니다. 오래 쥘 때는 온도를 함께 읽어 과열되기 전에 전류 한계를 낮춥니다. 지급 수량이 적으면 같은 손가락 모듈의 수를 줄여 맞춥니다.</div></details>
+  <details data-k="design-5" data-lim="600"><summary><span><span class="sec">설계 방향 5</span>(1) 잡아 옮기는 동작 순서와 조절 방법 (2) 제어 알고리즘과 흐름</span><span class="meter"><span><span class="mn">597</span> / 600자</span><i><b style="width:99.5%"></b></i></span></summary><div class="body">(1) 손바닥을 세워 옆에서 물성에 맞는 예비 자세를 잡습니다. 작은 강체와 취성물은 엄지와 검지로 집고, 유연체와 컵 모양 물체는 네 손가락으로 감싸며, 케이블은 손가락을 편 채 손끝을 바닥 쪽으로 쓸어 넣습니다. 잡기 전 탁자를 눌러 패드 눌림으로 전류 힘을 보정하고, 천천히 닫다가 전류와 위치 오차가 함께 뛰면 닿음으로 봅니다. 눌린 양으로 물체가 무른 정도를 읽어 목표 힘을 정하고 모든 관절로 함께 조이며, 옮기는 동안 벌림 서보 전류로 무게 변화를 읽어 더 조이고, 놓을 때는 전류 한계를 낮춥니다. 당일 공개 물체는 작은 힘부터 미끄러지지 않을 때까지 올립니다.
+(2) 위층 상태 기계가 순서를 정하고 아래층 전류 기반 위치 제어가 관절을 움직이며, 그 사이 판단은 학습 정책이 맡습니다. 시뮬레이션에서 실제 접촉력을 보는 강화학습 선생 정책을 만들어, 점구름·관절 각·전류 이력만 보는 학생 정책으로 증류해 실물에 올립니다. 학생은 Current as Touch처럼 모든 관절의 전류 이력으로 목표 관절 각을 정하고, 손끝 힘은 계산식에 전류·위치 오차 이력으로 오차를 고치는 학습 모델을 더해 추정합니다. 규칙 흐름은 기준선과 대체 수단으로 둡니다.</div></details>
+  <details data-k="design-6" data-lim="300"><summary><span><span class="sec">설계 방향 6</span>제작 시 예상되는 문제와 대응 방법</span><span class="meter"><span><span class="mn">295</span> / 300자</span><i><b style="width:98.3%"></b></i></span></summary><div class="body">첫째, 지급 액추에이터가 커서 손가락 안에 들어가지 않으면 모터를 손바닥에 두고 링크를 늘려 연결합니다. 둘째, 3D 출력 링크의 핀 유격과 마모는 금속 핀으로 줄이고 켤 때마다 자동 원점으로 보정합니다. 셋째, TPU 패드가 닳거나 강성이 바뀌면 같은 설정으로 출력한 예비 패드로 갈고 탁자 누르기로 다시 보정합니다. 넷째, 기어 마찰로 전류 힘 추정이 흔들리면 항상 같은 방향으로 조여 들어가 마찰의 영향을 일정하게 만듭니다. 다섯째, 시뮬레이션과 실물의 전류가 어긋나면 같은 명령으로 비교해 모델을 고치고 다시 학습합니다.</div></details>
+  <details data-k="plan-1" data-lim="500"><summary><span><span class="sec">수행 계획 1</span>팀원별 담당 업무</span><span class="meter"><span><span class="mn">483</span> / 500자</span><i><b style="width:96.6%"></b></i></span></summary><div class="body">기구 담당은 마트 환경 휴머노이드 챌린지에서 물체 파지를 다룬 경험을 바탕으로, MIDAS Hand를 기반으로 한 손가락 모듈과 손바닥을 설계합니다. 끝 관절 교차 4절 링크의 치수와 강성을 아는 손끝 TPU 판스프링 패드와 받침을 설계하고, 3D 출력과 조립, 모듈 접속부 설계를 맡습니다. 제어 담당은 로보티즈에서 휴머노이드 관절 마찰을 실측하고 시뮬레이션에 반영해 온 경험을 살려, 액추에이터별 마찰·백래시·지연과 패드의 힘–눌림 곡선을 측정하고 전류–손끝 힘 보정표를 만듭니다. 닿음 감지와 전류 기반 조이기 등 파지 동작을 구현하고, 시뮬레이션 모델과 강화학습 정책을 담당합니다. 통합 담당은 스타트업 풀스택 개발 경험을 바탕으로 액추에이터 통신과 전원 배선, 매니퓰레이터와 그리퍼를 잇는 소프트웨어, 상태 기계와 실시간 상태 표시·기록 도구를 만듭니다. 또한 시뮬레이션과 실물을 같은 명령으로 비교하는 시험 환경을 구축해 성능 목표를 수치로 검증합니다.</div></details>
+  <details data-k="plan-2" data-lim="300"><summary><span><span class="sec">수행 계획 2</span>본선 과제 제작 기간 5일의 일정과 목표</span><span class="meter"><span><span class="mn">286</span> / 300자</span><i><b style="width:95.3%"></b></i></span></summary><div class="body">1월에 지급 액추에이터·매니퓰레이터 모델을 넣은 시뮬레이션으로 CAD, 제어 코드, 학습 정책을 준비해 5일은 조립과 시험에 씁니다. 1일차에는 액추에이터가 모델과 맞는지 응답·전류–토크·마찰·발열로 확인하고 그리퍼를 조립합니다. 2일차에는 매니퓰레이터에 달아 카메라와 힘 추정을 보정합니다. 3일차에는 정책을 실물에서 처음 시험하고, 어긋난 값을 시뮬레이션에 반영해 밤사이 재학습합니다. 4일차에는 재학습한 정책과 규칙 기반 제어를 시험합니다. 5일차에는 물성별 성공률과 힘 오차를 측정하고 발표를 준비합니다.</div></details>
+  <details data-k="plan-3" data-lim="300"><summary><span><span class="sec">수행 계획 3</span>주최 측에 요청할 지원 (선택)</span><span class="meter"><span><span class="mn">256</span> / 300자</span><i><b style="width:85.3%"></b></i></span></summary><div class="body">첫째, 링크와 손가락 부품 제작을 위해 3D 프린터와 PLA·TPU 필라멘트, 금속 핀, 소형 베어링, 나사 사용을 요청드립니다. 둘째, 전류와 손끝 힘의 관계를 보정하기 위한 전자저울이나 푸시풀 게이지를 요청드립니다. 셋째, 사전 설계와 시뮬레이션 준비를 위해 지급 액추에이터의 사양서, 외형 CAD, 시뮬레이션 모델과 매니퓰레이터의 장착 규격·통신 방식을 본선 전에 공유해 주시기를 바랍니다. 넷째, 고장에 대비해 예비 액추에이터 1–2개를 요청드립니다.</div></details>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <p class="foot">지원서_문답.md(12-01)를 바탕으로 만든 팀 공유용 정리입니다. 그리퍼는 MIDAS Hand(UCLA RoMeLa, CERN-OHL-P-2.0) 공개 설계를 바탕으로 합니다. 지원서 그림은 v4 CAD, 손가락 모듈의 손바닥 연결부는 v5(나사 2개, 밀어 빼기)로 바꾸는 중입니다.</p>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+/* ---------- 학습 과정·일정 도표 (학습_설계.md 3절·6절, 개발_로드맵.md 0절) ---------- */
+const PAL=['#e8590c','#f08c00','#fab005','#82c91e','#12b886','#15aabf','#1c7ed6','#4c6ef5','#7048e8','#be4bdb','#e64980'];
+const bar=(id,key,rows)=>{const tot=rows.reduce((s,r)=>s+r[1],0);
+  $(id).innerHTML=rows.map((r,i)=>`<span style="width:${r[1]/tot*100}%;background:${PAL[i%PAL.length]}" title="${r[0]} ${r[1]}"></span>`).join('');
+  $(key).innerHTML=rows.map((r,i)=>`<span><i style="background:${PAL[i%PAL.length]}"></i>${r[0]} ${r[1]}</span>`).join('')};
+bar('obsbar','obskey',[['팔 관절 각·속도',12],['손 관절 각·속도',26],['직전 행동',32],['손 전류',13],['추정 손끝 힘',12],['목표 힘 범위',2],['목표 위치',3],['물체 위치·자세·속도',15],['물체 상자 꼭짓점',24],['손끝→물체',12],['접촉력·접촉 여부',8]]);
+bar('actbar','actkey',[['손목 위치·방향 변화',6],['손 목표 각',13],['손 관절 전류 한계',13]]);
+const GATES=[['0','2주','힘 추정기 1판: 정해 둔 누르기 데이터로 계산식 + 학습 보정','안 쓴 자세에서 0.3 N 이하'],['1','2주','손만 + 큐브 하나로 선생 들기','성공률이 오름(환경·점수 점검)'],['2','3–4주','팔 + 손, 강체 여러 개','커리큘럼 1–2단계 통과'],['3','4–5주','취성물, 유연체·케이블','3–4단계 통과'],['4','4–6주','선생 궤적 기록 → 힘 추정기 다시 학습 → DP3','실물 조건 하네스에서 선생의 90 %'],['5','6주','밤샘 다시 학습 연습(모형 값 하나 바꿔 이어 학습)','하룻밤 안에 끝남'],['6','7주 1–2일','실물 확인, 탁자 누르기·추로 힘 추정기 평가, 어긋나면 그날 밤 이어 학습','같은 명령에서 실물·시뮬레이션 궤적이 맞음'],['7','7주 3–5일','실물 시험 → 실패한 물성은 시뮬레이션과 비교해 고치고 다시 학습 → 평가','물성별 20회 중 18회']];
+$('gates').innerHTML=GATES.map(g=>`<div><span class="n">${g[0]}</span><span class="w">${g[1]}</span><span>${g[2]}</span><span>${g[3]}</span></div>`).join('');
+const WK=['1/4','1/11','1/18','1/25','2/1','2/8','2/15','2/22'],EV=['사전학습','사전학습','사전학습','사전학습','집중교육','','실물 제작','본선'];
+const GR=[['P1 모형 넣기·실물 확인','제어','s.....r.'],['P2 하드웨어 포팅·제작','기구','ss....r.'],['P3 제어 프로그램·통합','통합','sss...r.'],['P4 시뮬레이션 모델','제어·통합','ss....r.'],['P5 데이터 수집','전원','...sssr.'],['P6 학습','제어','.ssssss.'],['P7 평가','통합','....ssrr']];
+$('gantt').innerHTML='<div class="h"></div>'+WK.map((w,i)=>`<div class="h">${i+1}주<br><small>${w}</small></div>`).join('')
+  +'<div class="l">대회 일정</div>'+EV.map(e=>`<div class="ev">${e}</div>`).join('')
+  +GR.map(r=>`<div class="l">${r[0]}<small>${r[1]}</small></div>`+[...r[2]].map(c=>`<div class="${c==='s'?'s':c==='r'?'r':''}">${c==='r'?'실물':''}</div>`).join('')).join('');
+/* ---------- 3D: 돌리기 · 분해 (부품 보기와 같은 v5 데이터) ---------- */
+const KINDS=[['모터','#e8590c'],['출력물','#b5bcc4'],['나사','#1c7ed6'],['핀','#7048e8'],['베어링','#0c8599'],['전자','#c2255c'],['패드 자리','#12b886']];
+const KC=Object.fromEntries(KINDS);
+const ZL={Palm_TPU_Palm:-2.2,Palm_Bottom:-1.1,Communication_Board:-0.3,PCB_Fixture:0.3,Palm_Wire_Fixture:0.7,Palm_Top:1.2,U2D2_Mounting_Lock:1.7,Palm_Cover:2.3,'CUI_PJ-102A-95_1':3.0,Palm_Cover_Cap:3.7};
+const DIR={엄지:[-1,-.25,0],검지:[-.25,1,0],중지:[0,1,0],약지:[.25,1,0],손바닥:[0,0,0]};
+const LOCS=['엄지','검지','중지','약지','손바닥'];
+const view=$('view');
+let P=[],M=[],scene=null,cam=null,ren=null,ctl=null,ex=0,sel=null;
+const draw=()=>{if(ren)ren.render(scene,cam)};
+const fit=dir=>{const vh=THREE.MathUtils.degToRad(cam.fov/2),hh=Math.atan(Math.tan(vh)*cam.aspect);cam.position.copy(ctl.target).addScaledVector(dir.normalize(),140*(1+.45*ex)/Math.sin(Math.min(vh,hh)));ctl.update();draw()};
+const setCam=k=>{const d=k==='back'?[0,-60,420]:k==='side'?[-430,40,-60]:[60,-170,-390];cam.up.set(0,1,0);ctl.target.set(-70,62,-10);fit(new THREE.Vector3(...d))};
+const resize=()=>{const w=view.clientWidth,h=view.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=cam.position.clone().sub(ctl.target);fit(d.lengthSq()>0?d:new THREE.Vector3(60,-170,-390))};
+const offsets=()=>{
+  const gc={};for(const l of LOCS){const q=P.filter(p=>p.loc===l);gc[l]=[0,1,2].map(i=>q.reduce((s,p)=>s+p.c[i],0)/Math.max(q.length,1))}
+  const fast=p=>p.kind==='나사'||p.kind==='핀'||p.kind==='베어링';
+  for(const p of P){if(fast(p))continue;
+    if(p.loc==='손바닥'){p.off=[0,0,(ZL[p.name]||0)*22];continue}
+    const d=DIR[p.loc]||[0,0,0],n=Math.hypot(...d)||1,c=gc[p.loc];p.off=[0,1,2].map(i=>d[i]/n*45+(p.c[i]-c[i])*.35)}
+  for(const p of P){if(!fast(p))continue;const J=p.joins;
+    const o=J.length?[0,1,2].map(i=>J.reduce((s,j)=>s+P[j].off[i],0)/J.length):[0,0,0];
+    const jc=J.length?[0,1,2].map(i=>J.reduce((s,j)=>s+P[j].c[i],0)/J.length):p.c;
+    const v=[0,1,2].map(i=>p.c[i]-jc[i]),n=Math.hypot(...v)||1;p.off=[0,1,2].map(i=>o[i]+v[i]/n*10)}
+};
+const place=()=>{for(const m of M){const o=m.userData.p.off;m.position.set(o[0]*ex,o[1]*ex,o[2]*ex);m.material.emissive.setHex(m.userData.p.id===sel?0x6a2c00:0)}draw()};
+const showPick=p=>{const el=$('picked');if(!p){el.textContent='부품을 누르면 여기에 나옵니다.';return}
+  el.innerHTML='';const b=document.createElement('b');b.textContent=p.kname+(p.role?' · '+p.role:'');const s=document.createElement('span');s.textContent=`${p.kind} · ${p.loc}`+(p.note?` · ${p.note}`:'');el.append(b,s)};
+const start3d=async()=>{
+  if(!window.THREE||!THREE.OrbitControls)throw new Error('3D 라이브러리를 불러오지 못했습니다');
+  scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(30,1,1,5000);
+  ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setClearColor(0x000000,0);view.prepend(ren.domElement);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x80868f,.85));
+  const d1=new THREE.DirectionalLight(0xffffff,.8);d1.position.set(-80,160,-120);scene.add(d1);
+  const d2=new THREE.DirectionalLight(0xffffff,.45);d2.position.set(120,-40,200);scene.add(d2);
+  ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=false;ctl.addEventListener('change',draw);
+  const ro=new ResizeObserver(resize);ro.observe(view);
+  const get=(f,how)=>fetch(f).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r[how]()});
+  const [js,txt]=await Promise.all([get('parts_v5.json','json'),get('mesh_v5_0.txt','text')]);
+  const bin=atob(txt.trim()),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const buf=u8.buffer;
+  P=js.parts;offsets();
+  for(const p of P){const m=p.m,I=m.w===2?new Uint16Array(buf,m.io,m.ni):new Uint32Array(buf,m.io,m.ni);
+    const q=new Int16Array(buf,m.vo,m.nv*3),f=new Float32Array(q.length);for(let i=0;i<q.length;i++)f[i]=q[i]*.01;
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(f,3));g.setIndex(new THREE.BufferAttribute(I,1));g.computeVertexNormals();
+    const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:new THREE.Color(KC[p.kind]||'#b5bcc4'),roughness:.65,metalness:p.kind==='나사'||p.kind==='핀'?.35:.05}));
+    mesh.userData.p=p;scene.add(mesh);M.push(mesh)}
+  const kc=P.reduce((a,p)=>(a[p.kind]=(a[p.kind]||0)+1,a),{});
+  $('legend').innerHTML=KINDS.filter(([k])=>kc[k]).map(([k,c])=>`<span><i style="background:${c}"></i>${k} ${kc[k]}</span>`).join('');
+  $('load').hidden=true;resize();setCam('palm');place();
+  const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),tip=$('tip');
+  const pick=e=>{const r=ren.domElement.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);const h=ray.intersectObjects(M);return h.length?h[0].object.userData.p:null};
+  let down=null,raf=0;
+  ren.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+  ren.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<5){const p=pick(e);sel=p?p.id:null;showPick(p);place()}down=null});
+  ren.domElement.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||raf)return;raf=requestAnimationFrame(()=>{raf=0;const p=pick(e);if(!p){tip.hidden=true;return}
+    const r=view.getBoundingClientRect();tip.textContent=p.kname;tip.style.left=Math.min(e.clientX-r.left+12,r.width-180)+'px';tip.style.top=(e.clientY-r.top+14)+'px';tip.hidden=false})});
+  ren.domElement.addEventListener('pointerleave',()=>{tip.hidden=true});
+  document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>setCam(b.dataset.cam));
+  $('reset').onclick=()=>{ex=0;sel=null;$('explode').value=0;$('exv').textContent='0 %';showPick(null);setCam('palm');place()};
+  $('explode').oninput=e=>{ex=e.target.value/100;$('exv').textContent=e.target.value+' %';fit(cam.position.clone().sub(ctl.target));place()};
+};
+start3d().catch(e=>{$('load').textContent='3D를 불러오지 못했습니다: '+e.message});
+
+
+}
+</script>
+
+</body>
+</html>
