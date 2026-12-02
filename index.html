@@ -276,8 +276,14 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
     <label class="exrow" for="explode">분해<input type="range" id="explode" min="0" max="100" value="0"><span id="exv">0 %</span></label>
     <div class="legend" id="legend"></div>
     <div class="picked" id="picked">부품을 누르면 여기에 나옵니다.</div>
-    <p class="cap" style="margin:0">지금 모델(v5, 부품 277개): MIDAS 공개 CAD에 손가락 끝 TPU 패드 자리와 손가락 모듈 빠른 교체 손바닥을 넣은 모양 확인용 모델입니다. 엄지 끝 감지 모듈은 아직 이 모델에 없고, CAD를 만드는 중입니다. 지원서에 첨부한 그림은 <a href="cad_v4b.png">여기</a>에서 봅니다.</p>
+    <p class="cap" style="margin:0">지금 모델(v5, 부품 277개): MIDAS 공개 CAD에 손가락 끝 TPU 패드 자리와 손가락 모듈 빠른 교체 손바닥을 넣은 모양 확인용 모델입니다. 엄지 끝 감지 모듈은 이 3D 모델에는 아직 없고, 아래 그림(v6)에 들어 있습니다.</p>
   </div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>지원서 그림: 엄지 끝 감지 모듈을 넣은 CAD (v6)</h2>
+  <a class="shot" href="cad_v6.png"><img src="cad_v6.png" alt="MIDAS 기반 네 손가락 그리퍼 CAD. 엄지 끝에 감지 모터와 판이 든 모듈이 달려 있고, 오른쪽 아래에 모듈이 기운 띄움 상태와 핀이 V 홈에 들어간 잠김 상태가 있음"></a>
+  <p class="cap">모양 확인용입니다. 띄움·기울임(±15°)·잠김 상태에서 부품끼리 겹치지 않는 것까지 확인했습니다. 실물 끼움 공차와 배선은 7주차에 지급 모터로 맞춥니다.</p>
 </div></div>
 
 <div class="band anchor" id="flow" style="padding-top:0"><div class="wrap">
@@ -405,7 +411,7 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
           <rect x="180" y="72" width="11" height="86" rx="4" class="f-blue"/>
         </g>
         <ellipse cx="212" cy="103" rx="7" ry="44" transform="rotate(-10 212 103)" class="f-obj"/>
-        <path d="M72 182 A60 60 0 0 0 148 182" fill="none" class="s-muted" stroke-width="1.5" stroke-dasharray="4 3"/><text x="110" y="222" font-size="12" text-anchor="middle" class="t-m">±30° 안에서 저절로 기욺</text>
+        <path d="M72 182 A60 60 0 0 0 148 182" fill="none" class="s-muted" stroke-width="1.5" stroke-dasharray="4 3"/><text x="110" y="222" font-size="12" text-anchor="middle" class="t-m">±15° 안에서 저절로 기욺</text>
         <line x1="260" y1="34" x2="260" y2="214" class="s-line" stroke-width="1.5"/>
         <text x="390" y="24" font-size="15" font-weight="700" text-anchor="middle">잠김</text>
         <rect x="310" y="62" width="120" height="106" rx="12" class="f-palm"/>
@@ -420,7 +426,7 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
     <div class="kv">
       <div><b>띄움</b><span>감자칩, 유연체, 휴지, 빈 컵, 달걀. 모터 출력으로 판 힘을 0.2 N부터 정하고, 판이 밀려 들어가기 시작하면 닿은 것입니다.</span></div>
       <div><b>잠김</b><span>강체, 하네스, 무거운 물체, 수건. 단단한 손끝으로 쓰고, 힘은 엄지 관절 전류로 읽습니다.</span></div>
-      <div><b>숫자</b><span>판 힘은 연속 약 2 N, 순간 10 N. 무게 약 +33 g. 아직 CAD 전이라 어림값입니다.</span></div>
+      <div><b>숫자</b><span>판 힘은 연속 약 2 N, 순간 10 N, 무게 약 +33 g(어림). 엄지 끝은 길이 44.5 × 폭 47 × 두께 34 mm로 커집니다(MIDAS 40.7 × 28.6 × 21.4). 그래서 기울기를 ±15°로 정했습니다.</span></div>
     </div>
   </section>
 </div></div>
@@ -530,7 +536,7 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
   <div class="scroll"><table>
     <tr><th>바탕</th><td>MIDAS Hand(arXiv 2607.14487). 손가락 4개, 다이나믹셀 XM335 직결, 끝 관절 링크 연동</td></tr>
     <tr><th>모터</th><td>엄지 1 + 손가락 3. 구동 관절 13개(엄지 4 + 손가락 3 × 2 + 벌림 3)와 엄지 끝 감지 모터 1개, 모두 하나의 통신 버스</td></tr>
-    <tr><th>엄지 끝 감지 모듈</th><td>감지 전용 모터가 판을 판에 수직으로 밀고, 모듈이 ±30° 안에서 저절로 기울어 판이 물체 면에 붙음. 띄움과 잠김 두 상태</td></tr>
+    <tr><th>엄지 끝 감지 모듈</th><td>감지 전용 모터가 판을 판에 수직으로 밀고, 모듈이 ±15° 안에서 저절로 기울어 판이 물체 면에 붙음. 띄움과 잠김 두 상태. 엄지 끝 크기 44.5 × 47 × 34 mm (MIDAS 40.7 × 28.6 × 21.4)</td></tr>
     <tr><th>손가락 끝 패드</th><td>MIDAS 촉각 센서 자리(15 × 20 × 10 mm)에 TPU 95A 판스프링 패드(폭 10 · 길이 8 mm 판 4개, 두께 1.1 mm, 약 680 N/m). 1.0·1.1·1.2 mm 시편을 재서 확정</td></tr>
     <tr><th>끝 관절</th><td>교차 4절 링크로 가운데 관절에 연동. 모터 하나로 두 관절이 사람 손가락처럼 함께 굽음</td></tr>
     <tr><th>벌림</th><td>손가락마다 서보 직결. 옆에서 집은 물체의 무게를 벌림 서보로 읽음</td></tr>
@@ -616,7 +622,7 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
       <li>간이 그리퍼 영상 과제: YouTube 링크, 사용 재료, 시연 물체, 전체 무게</li>
       <li>팀원 이름을 넣을지 (팀원별 담당 칸)</li>
       <li>개인정보 공개 동의, 증빙 서류 ZIP (팀원별 폴더 번호_이름, 재학·성적증명서 PDF)</li>
-      <li>지원서 그림: 엄지 끝 감지 모듈 CAD를 만들어 바꿀 예정 (지금은 v4 그림에 글자만 바꾼 것)</li></ul></div>
+      <li>엄지 끝 감지 모듈: 감싸 쥐기·둘레 펼치기 자세에서 커진 엄지가 걸리는지 확인</li></ul></div>
     <div><h2>주최 측에 미리 물을 것</h2><ul>
       <li>MIDAS 공개 설계(CERN-OHL-P)를 바탕으로 해도 되는지</li>
       <li>본선 전 손가락 모듈 시제품 시험이 "기존 결과물 출품 불가"에 걸리는지</li>
@@ -645,7 +651,7 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
 </div></div>
 
 <div class="band" style="padding-top:0"><div class="wrap">
-  <p class="foot">지원서_문답.md(12-02)를 바탕으로 만든 팀 공유용 정리입니다. 그리퍼는 MIDAS Hand(UCLA RoMeLa, CERN-OHL-P-2.0) 공개 설계를 바탕으로 합니다. 설계 문서는 전체_흐름 폴더에 있습니다. 지원서 그림은 v4 CAD에 글자만 바꾼 것이고, 3D 모델은 v5입니다. 엄지 끝 감지 모듈 CAD는 만드는 중입니다.</p>
+  <p class="foot">지원서_문답.md(12-02)를 바탕으로 만든 팀 공유용 정리입니다. 그리퍼는 MIDAS Hand(UCLA RoMeLa, CERN-OHL-P-2.0) 공개 설계를 바탕으로 합니다. 설계 문서는 전체_흐름 폴더에 있습니다. 지원서 그림은 엄지 끝 감지 모듈을 넣은 v6 CAD이고, 돌려 보는 3D 모델은 v5입니다.</p>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
