@@ -111,12 +111,28 @@ details .body{margin-top:10px;font-size:15.5px;line-height:1.75;white-space:pre-
 .vbar{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:2}
 button{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 11px;min-height:36px;cursor:pointer}
 button:hover{border-color:var(--ink)}
+.vbar button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
 button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px;text-align:center;padding:16px}
 .load[hidden]{display:none}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:3px 8px;border-radius:4px;white-space:nowrap;z-index:3}
 .vside{display:grid;gap:12px;align-content:start}
 .vside p{margin:0}
+.thumb-assembly{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:10px}
+.thumb-assembly h3{margin:0}
+.thumb-views{display:flex;gap:5px;flex-wrap:wrap}
+.thumb-views button{min-height:32px;padding:3px 8px;font-size:13px}
+.thumb-views button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:var(--soft)}
+.thumb-steps{margin:0;padding:0;list-style:none;counter-reset:thumb-step;display:grid;gap:6px}
+.thumb-steps[hidden]{display:none}
+.thumb-steps li{position:relative;padding-left:29px;font-size:14px;line-height:1.45;counter-increment:thumb-step}
+.thumb-steps li::before,.thumb-marker b{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#123b62;color:#fff;font-size:12px;font-weight:700}
+.thumb-steps li::before{content:counter(thumb-step);position:absolute;top:0;left:0}
+.thumb-mount-note{font-size:13px;color:var(--muted)}
+.thumb-markers{position:absolute;inset:0;z-index:1;pointer-events:none}
+.thumb-marker{position:absolute}
+.thumb-marker i{position:absolute;height:2px;background:#123b62;transform-origin:left center;box-shadow:0 0 0 1px #fff}
+.thumb-marker b{position:absolute;border:1px solid #fff;box-shadow:0 1px 3px #0004}
 .exrow{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-weight:500}
 .exrow input{width:100%;accent-color:var(--acc);height:28px}
 .exrow span{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
@@ -231,18 +247,18 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
 
 </head>
 <body>
-<nav class="nav"><div class="wrap"><a href="#today">오늘 정한 것</a><a href="#model">3D</a><a href="#flow">전체 흐름</a><a href="#grasp">쥐는 틀</a><a href="#force">힘 읽기</a><a href="#material">물성</a><a href="#goals">성능 목표</a><a href="#sim">시뮬레이션</a><a href="#plan">8주 일정</a><a href="#answers">지원서 원문</a></div></nav>
+<nav class="nav"><div class="wrap"><a href="#today">오늘 정한 것</a><a href="#model">3D</a><a href="#flow">전체 흐름</a><a href="#grasp-example">파지 예시</a><a href="#grasp">쥐는 틀</a><a href="#force">힘 읽기</a><a href="#material">물성</a><a href="#goals">성능 목표</a><a href="#sim">시뮬레이션</a><a href="#plan">8주 일정</a><a href="#answers">지원서 원문</a></div></nav>
 
 <div class="band"><div class="wrap head">
   <div>
     <p class="when">2027 MOBIS Robotics Challenge 지원서, 12월 3일 기준. 접수 마감은 12월 4일(금) 17시입니다.</p>
     <h1>그리퍼 지원서 한눈에</h1>
-    <p class="lede">MIDAS Hand를 바탕으로 한 네 손가락 손입니다. 학습 없이 제어로 풉니다. 물성에 맞는 쥐는 틀로 자세를 잡고, 손가락은 밀리면 물러나는 순응 제어로 쥐며, 작은 힘은 엄지 끝 마디 안의 작은 서보가 패드를 내밀어 잽니다.</p>
+    <p class="lede">MIDAS Hand를 바탕으로 한 네 손가락 손입니다. 학습 없이 제어로 풉니다. 물성에 맞는 쥐는 틀로 자세를 잡고, 손가락은 조임과 닫힘 범위를 제한해 쥡니다. 엄지 끝의 작은 서보는 끝마개를 내밀어 접촉을 판단합니다.</p>
   </div>
   <div class="stats">
     <div class="stat" style="--c:var(--acc)"><div class="n">13 + 1</div><div class="t">지급 액추에이터 13 (구동 관절) + 엄지 끝 감지용 초소형 서보 1</div></div>
     <div class="stat" style="--c:var(--acc)"><div class="n">틀 4개</div><div class="t">옆 집기 · 기울여 집기 · 감싸 쥐기 · 둘레 펼치기</div></div>
-    <div class="stat" style="--c:var(--blue)"><div class="n">0.15 N</div><div class="t">엄지 감지 패드의 힘 눈금 한 칸 (추정, 저울로 확인)</div></div>
+    <div class="stat" style="--c:var(--blue)"><div class="n">≤0.3 N</div><div class="t">손끝 힘 추정 오차 목표 (0–2 N, 실물 검증)</div></div>
     <div class="stat" style="--c:var(--pad)"><div class="n">90 %</div><div class="t">물성별 20회 중 18회 이상 성공 목표</div></div>
   </div>
 </div></div>
@@ -253,8 +269,8 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
   <div class="delta">
     <div><span class="k">쥐는 자세</span><span class="was">강화학습 정책이 정함 (선생 → 학생)</span><span class="to">→</span><span class="now">쥐는 틀 4개 중 하나를 고르고, 카메라로 잰 물체 중심·긴 축·폭으로 손목 자세를 계산</span></div>
     <div><span class="k">쥐기</span><span class="was">정책이 관절마다 목표 각과 전류 한계를 냄</span><span class="to">→</span><span class="now">손가락 순응 제어 하나. 단계마다 강성과 목표 힘만 바꿈</span></div>
-    <div><span class="k">엄지 끝</span><span class="was">TPU 패드</span><span class="to">→</span><span class="now">감지 모듈 (끝 마디 안 초소형 서보 1개). 손가락을 멈추고 패드만 내밀어 닿음·눌린 양·힘을 잼. 겉모양은 기본 엄지</span></div>
-    <div><span class="k">힘 추정</span><span class="was">계산식 + 학습 보정 모델</span><span class="to">→</span><span class="now">계산식 + 패드 눌림 보정. 2 N 아래는 패드, 그 위는 모터 전류</span></div>
+    <div><span class="k">엄지 끝</span><span class="was">TPU 패드</span><span class="to">→</span><span class="now">감지 모듈 (끝 마디 안 초소형 서보 1개). 손가락을 멈추고 끝마개를 내밀며 빈 행정 대비 전류 변화로 접촉을 판단</span></div>
+    <div><span class="k">힘 추정</span><span class="was">계산식 + 학습 보정 모델</span><span class="to">→</span><span class="now">파지 자세별 저울 보정으로 전류·PWM과 힘의 관계를 검증. 패드는 충격 완화와 접촉 안정용</span></div>
     <div><span class="k">잡았는지 확인</span><span class="was">미정</span><span class="to">→</span><span class="now">규칙: 3 cm 들어 물체가 따라 올라왔는지, 케이블은 뜬 점의 수</span></div>
     <div><span class="k">다시 시도</span><span class="was">미정</span><span class="to">→</span><span class="now">한 물체 최대 3번. 미끄러지면 힘을 올리고, 안 닿으면 접근 각도나 틀을 바꿈. 깨진 물체는 다시 잡지 않음</span></div>
     <div><span class="k">손가락 패드</span><span class="was">두께 1.3–1.4 mm</span><span class="to">→</span><span class="now">1.1 mm (약 680 N/m). 감지가 늦을 때 더 미는 힘이 절반으로 줄어듦</span></div>
@@ -267,9 +283,10 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
 
 <div class="band anchor" id="model" style="padding-top:0"><div class="wrap v3">
   <div class="view" id="view">
-    <div class="vbar"><button type="button" data-cam="palm">손바닥 쪽</button><button type="button" data-cam="back">손등 쪽</button><button type="button" data-cam="side">옆</button><button type="button" id="reset">처음으로</button></div>
-    <div class="load" id="load">3D 모델을 불러오는 중입니다 (약 12 MB)</div>
+    <div class="vbar"><button type="button" data-cam="palm">손바닥 쪽</button><button type="button" data-cam="back">손등 쪽</button><button type="button" data-cam="side">옆</button><button type="button" data-cam="thumb">엄지 감지부</button><button type="button" id="reset">처음으로</button></div>
+    <div class="load" id="load">3D 모델을 불러오는 중입니다</div>
     <div class="tip" id="tip" hidden></div>
+    <div class="thumb-markers" id="thumb-markers" aria-hidden="true"></div>
   </div>
   <div class="vside">
     <h2 style="margin:0">그리퍼 3D</h2>
@@ -277,7 +294,18 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
     <label class="exrow" for="explode">분해<input type="range" id="explode" min="0" max="100" value="0"><span id="exv">0 %</span></label>
     <div class="legend" id="legend"></div>
     <div class="picked" id="picked">부품을 누르면 여기에 나옵니다.</div>
-    <p class="cap" style="margin:0">지금 모델(v5, 부품 277개): MIDAS 공개 CAD에 손가락 끝 TPU 패드 자리와 손가락 모듈 빠른 교체 손바닥을 넣은 모양 확인용 모델입니다. 엄지 끝 감지 모듈은 이 모델에 없고 아래 그림에 있습니다. 지원서에 첨부한 그림은 <a href="cad_v8.png">여기</a>에서 봅니다.</p>
+    <section class="thumb-assembly" aria-labelledby="thumb-assembly-title">
+      <h3 id="thumb-assembly-title">엄지 감지 모듈 장착 구조</h3>
+      <div class="thumb-views" role="group" aria-label="엄지 상세 보기">
+        <button type="button" data-thumb-view="mount" aria-pressed="false">장착 위치</button>
+        <button type="button" data-thumb-view="drive" aria-pressed="false">서보·링크</button>
+        <button type="button" data-thumb-view="tip" aria-pressed="false">끝마개 연결</button>
+      </div>
+      <p class="cap" id="thumb-overview">엄지 마지막 마디 안에 감지용 서보를 넣고, 마지막 마디의 둥근 코를 움직이는 끝마개로 바꿨습니다. 위 버튼을 누르면 CAD에 부품 번호가 표시됩니다.</p>
+      <ol class="thumb-steps" id="thumb-steps" hidden></ol>
+      <p class="thumb-mount-note">접촉은 끝마개를 내밀 때 감지 서보의 전류가 빈 행정 기준보다 올라가는 것으로 읽습니다. v10 CAD는 부품 배치를 보여줍니다. 서보를 고정할 나사 자리, 배선 경로, 판스프링 양끝 체결은 제작 설계에서 확정할 항목입니다.</p>
+    </section>
+    <p class="cap"><a href="cad_v10.png" download="그리퍼_CAD_v10.png">전체 CAD 그림 받기</a> · <a href="#thumb-comparison">붙임·2 mm 내밂 비교</a></p>
   </div>
 </div></div>
 
@@ -286,18 +314,36 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
   <p class="sub">당일 공개 물체도 같은 흐름으로 잡습니다. 회색 표는 그 단계를 푸는 방법이고, 파란 칸은 읽는 신호입니다.</p>
   <div class="route six">
     <div class="stop"><div class="k">1</div><span class="tag">카메라 + 기성 검출기</span><h3>인식</h3><p>탁자 옆 RGBD로 물체의 위치·긴 축·폭·종류를 구하고, 물성 설정표에서 그 물체의 줄을 고릅니다.</p><span class="sig">깊이 · 색</span></div>
-    <div class="stop"><div class="k">2</div><span class="tag">쥐는 틀 + IK</span><h3>접근</h3><p>틀을 골라 손목 자세를 계산하고, 물체 몇 cm 앞부터 천천히 다가가 여유 거리에서 멈춥니다.</p><span class="sig">물체까지 거리</span></div>
-    <div class="stop"><div class="k">3</div><span class="tag">손가락 순응 제어</span><h3>조이기</h3><p>천천히 닫아 닿은 점을 찾고, 무른 정도를 읽어 목표 힘이나 변형 한계로 쥡니다.</p><span class="sig">전류 · 패드 눌림 · 엄지 판</span></div>
-    <div class="stop"><div class="k">4</div><span class="tag">순응 제어 + 직선 경로</span><h3>들기·옮기기</h3><p>조금 들어 멈추고 매니퓰레이터로 무게를 읽어 조일 힘을 정합니다. 옮기다 쥔 힘이 빠지면 더 조입니다.</p><span class="sig">매니퓰레이터 관절 · 온도</span></div>
+    <div class="stop"><div class="k">2</div><span class="tag">쥐는 틀 + IK</span><h3>접근</h3><p>쥘 위치와 손목 방향, 손가락 예비 자세를 정합니다. 손가락을 벌린 채 대기점으로 이동한 뒤, 직선으로 접근해 여유 거리에서 멈춥니다.</p><span class="sig">물체까지 거리</span></div>
+    <div class="stop"><div class="k">3</div><span class="tag">손가락 순응 제어</span><h3>조이기</h3><p>손가락을 닫기 목표 쪽으로 천천히 움직입니다. 접촉 뒤 전류·PWM과 닫힘을 제한합니다. 힘 추정이 검증된 범위에서 순응 제어를 씁니다.</p><span class="sig">전류 · PWM · 엄지 감지부</span></div>
+    <div class="stop"><div class="k">4</div><span class="tag">순응 제어 + 직선 경로</span><h3>들기·옮기기</h3><p>시험 들기에서 카메라로 물체가 따라왔는지 확인합니다. 무게가 읽히면 팔을 멈춰 추정하고, 힘을 유지하며 옮깁니다.</p><span class="sig">매니퓰레이터 관절 · 온도</span></div>
     <div class="stop"><div class="k">5</div><span class="tag">손가락 순응 제어</span><h3>놓기</h3><p>탁자 높이까지 천천히 내리고, 닿으면 힘을 풉니다. 손은 다가온 반대 방향으로 뺍니다.</p><span class="sig">벌림 전류 · 탁자 높이</span></div>
-    <div class="stop"><div class="k">6</div><span class="tag">규칙</span><h3>확인</h3><p>3 cm 들어 물체가 손과 같이 올라왔는지 봅니다. 케이블은 탁자에서 뜬 점의 수로 봅니다.</p><span class="sig">들기 전후 점구름</span></div>
+    <div class="stop"><div class="k">6</div><span class="tag">규칙</span><h3>확인·재시도</h3><p>시험 들기에서 약 3 cm 올려 점구름으로 들림을 판정합니다. 케이블은 뜬 점의 증가분을 봅니다.</p><span class="sig">들기 전후 점구름</span></div>
   </div>
   <div class="loopback">실패하면 물체를 놓고 2번으로 돌아갑니다. 미끄러졌으면 힘을 1.3–1.5배로, 안 닿았으면 접근 각도나 틀을 바꿉니다. 한 물체에 최대 3번입니다.</div>
 </div></div>
 
+<div class="band anchor" id="grasp-example" style="padding-top:0"><div class="wrap">
+  <h2>볼트 한 개를 어떻게 집는가</h2>
+  <p class="sub">탁자에 누운 볼트를 옆 집기로 잡는 설계 예시입니다. 물체 기준으로 목표 파지 자세를 먼저 정한 뒤, 팔이 손목 경로를 따라가고 손가락은 접촉을 읽어 닫힘을 조절합니다.</p>
+  <div class="kv">
+    <div><b>목표 파지 자세</b><span>볼트 몸통 가운데 양옆을 접촉 위치로 지정합니다. 손바닥을 세우고 긴 축에 수직으로 다가갑니다. 엄지와 검지는 볼트 폭보다 넓게 벌린 예비 자세와 양옆으로 모이는 닫기 목표를 가집니다.</span></div>
+    <div><b>이번 볼트에 적용</b><span>RGBD가 잰 중심·축·폭·높이로 물체 기준 목표를 로봇 좌표로 바꿉니다. 손목의 위치·방향과 접촉 직전 정지점을 계산하고, 접근 방향 반대쪽으로 몇 cm 물러난 곳을 대기점으로 둡니다.</span></div>
+  </div>
+  <div class="route six">
+    <div class="stop"><div class="k">1</div><span class="tag">팔 위치 제어</span><h3>대기점 이동</h3><p>손가락을 예비 자세로 벌립니다. 팔은 역기구학으로 구한 관절 목표를 따라 물체 밖 대기점까지 이동합니다.</p></div>
+    <div class="stop"><div class="k">2</div><span class="tag">팔 위치 제어</span><h3>직선 접근</h3><p>손목 방향을 유지하며 천천히 직선으로 접근합니다. 볼트 앞의 여유 거리에서 팔을 멈춥니다.</p></div>
+    <div class="stop"><div class="k">3</div><span class="tag">손가락 위치·전류</span><h3>첫 접촉</h3><p>엄지와 검지를 닫기 목표 쪽으로 천천히 움직입니다. 빈 이동 대비 모터 신호 변화로 접촉을 판단합니다.</p></div>
+    <div class="stop"><div class="k">4</div><span class="tag">손가락 순응 제어</span><h3>힘 맞추기</h3><p>전류·PWM과 닫힘 범위를 제한합니다. 저울로 보정한 힘 추정이 검증된 구간에서는 추정 힘에 따라 손끝 목표를 조정합니다.</p></div>
+    <div class="stop"><div class="k">5</div><span class="tag">카메라 + 팔 위치 제어</span><h3>들고 옮기기</h3><p>약 3 cm 들어 볼트가 따라오는지 확인합니다. 쥐는 힘을 유지하면서 목표 위치까지 운반합니다.</p></div>
+    <div class="stop"><div class="k">6</div><span class="tag">팔 위치·손가락 제어</span><h3>놓고 후퇴</h3><p>받침면에 볼트가 닿으면 손가락을 열어 힘을 풉니다. 손목을 접근 반대 방향으로 뺍니다.</p></div>
+  </div>
+  <div class="loopback">못 닿거나 볼트를 밀었으면 카메라로 위치를 다시 읽고 접근 각도를 바꿉니다. 미끄러졌으면 물성 상한 안에서 힘을 올립니다. 한 물체에 최대 3회 시도합니다.</div>
+</div></div>
+
 <div class="band anchor" id="grasp" style="padding-top:0"><div class="wrap">
   <h2>쥐는 틀 4개</h2>
-  <p class="sub">틀이 정하는 것은 손 모양과 다가가는 방향입니다. 손목 위치는 카메라로 잰 물체 중심·긴 축·폭으로 그때그때 계산하고, 크기 차이는 순응 제어가 닿을 때까지 닫으며 받아 줍니다.</p>
+  <p class="sub">틀에는 물체 기준의 손목 방향과 오프셋, 접근 방향과 여유 거리, 손가락 13관절의 예비 자세와 닫기 목표를 저장합니다. 실행할 때 카메라로 잰 중심·긴 축·폭에 맞춰 손목 목표를 계산하고, 손가락은 실제 접촉에 맞춰 힘을 조절합니다.</p>
   <div class="tpl">
     <div>
       <svg viewBox="0 0 200 130" role="img" aria-label="옆 집기: 세운 손바닥에서 뻗은 손가락과 엄지가 작은 물체를 양쪽에서 집음">
@@ -363,14 +409,14 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
 <div class="band anchor" id="force" style="padding-top:0"><div class="wrap two">
   <section>
     <h2>손가락 순응 제어: 밀리면 물러나는 가상 스프링</h2>
-    <p class="sub">힘을 추정해 그만큼 손끝 목표 위치를 고칩니다(어드미턴스). 모터의 위치 제어 위에 얹으므로 토크 제어가 필요 없고, 닫기 시작할 때부터 켭니다.</p>
+    <p class="sub">저울로 보정한 힘 추정이 검증된 구간에서는 손끝 목표를 힘에 따라 고칩니다(어드미턴스). 접촉 전에는 낮은 속도와 전류·PWM 한계로 닫습니다.</p>
     <div class="dia mid">
-      <svg viewBox="0 0 620 272" role="img" aria-label="두 층 제어. 전류와 패드 눌림으로 손끝 힘을 추정하고, 가상 스프링이 그 힘만큼 손끝 목표를 고치고, 손가락 IK가 관절 목표를 냄. 모터의 전류 기반 위치 제어가 손가락을 움직이고, 전류와 엔코더가 다시 추정으로 돌아옴">
+      <svg viewBox="0 0 620 272" role="img" aria-label="두 층 제어. 저울로 보정한 모터 신호로 손끝 힘을 추정하고, 가상 스프링이 그 힘만큼 손끝 목표를 고치고, 손가락 IK가 관절 목표를 냄. 모터의 전류 기반 위치 제어가 손가락을 움직이고, 전류와 엔코더가 다시 추정으로 돌아옴">
         <defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
         <text x="490" y="18" font-size="13" text-anchor="middle" class="t-m">상태 기계: 단계마다 강성 · 목표 힘</text>
         <line x1="490" y1="26" x2="490" y2="55" class="s-ink" stroke-width="1.6" marker-end="url(#ah1)"/>
-        <rect x="20" y="58" width="150" height="50" rx="8" class="f-bg s-blue" stroke-width="2"/><text x="95" y="79" font-size="13" text-anchor="middle">전류 ·</text><text x="95" y="97" font-size="13" text-anchor="middle">패드 눌림</text>
-        <rect x="200" y="58" width="150" height="50" rx="8" class="f-bg s-blue" stroke-width="2"/><text x="275" y="88" font-size="13" text-anchor="middle">손끝 힘 추정</text>
+        <rect x="20" y="58" width="150" height="50" rx="8" class="f-bg s-blue" stroke-width="2"/><text x="95" y="79" font-size="13" text-anchor="middle">전류 · PWM</text><text x="95" y="97" font-size="13" text-anchor="middle">관절 자세</text>
+        <rect x="200" y="58" width="150" height="50" rx="8" class="f-bg s-blue" stroke-width="2"/><text x="275" y="88" font-size="13" text-anchor="middle">보정된 힘 추정</text>
         <rect x="380" y="58" width="220" height="50" rx="8" class="f-bg s-blue" stroke-width="3"/><text x="490" y="79" font-size="13" font-weight="700" text-anchor="middle">가상 스프링</text><text x="490" y="97" font-size="13" text-anchor="middle">힘만큼 손끝 목표를 고침</text>
         <line x1="170" y1="83" x2="198" y2="83" class="s-ink" stroke-width="1.6" marker-end="url(#ah1)"/>
         <line x1="350" y1="83" x2="378" y2="83" class="s-ink" stroke-width="1.6" marker-end="url(#ah1)"/>
@@ -387,16 +433,16 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
     </div>
     <div class="kv">
       <div><b>닫기</b><span>강성은 낮게, 목표 힘은 0. 먼저 닿은 손가락은 멈추고 나머지를 기다립니다.</span></div>
-      <div><b>조이기</b><span>물체가 단단하면 목표 힘, 무르면 카메라로 잰 폭 기준의 변형 한계. 위치 상한이 주 보호입니다.</span></div>
+      <div><b>조이기</b><span>전류·PWM으로 조임을 제한합니다. 무른 물체에는 카메라로 잰 폭 기준의 닫힘 상한을 같이 둡니다.</span></div>
       <div><b>옮기기</b><span>무게만큼 목표 힘을 올리고, 쥔 힘이 빠지면 1.3–1.5배씩 더 조입니다.</span></div>
       <div><b>놓기</b><span>벌림 관절을 무르게 해 바닥 충격을 받고, 닿으면 목표 힘을 0으로 둡니다.</span></div>
     </div>
   </section>
   <section>
-    <h2>엄지 끝 감지 모듈: 손가락을 멈추고 패드만 내밀어 잰다</h2>
+    <h2>엄지 끝 감지 모듈로 접촉 판단</h2>
     <p class="sub">구동 모터의 전류에는 구동 토크와 기어 마찰이 섞여 작은 힘이 묻히고, 손끝 위치에는 링크 유격이 쌓입니다. 그래서 엄지 끝 마디 안에 패드만 미는 작은 서보를 하나 두고, 재는 동안에는 이 서보만 움직입니다.</p>
     <div class="dia">
-      <svg viewBox="0 0 620 232" role="img" aria-label="엄지 끝 감지 모듈이 재는 세 걸음. 첫째 엄지와 손가락이 물체 앞에서 멈춤. 둘째 엄지 끝의 서보가 패드만 내밀어 물체에 닿으면 전류가 올라 닿음을 앎. 셋째 패드를 더 내밀면 맞은편 손가락의 스프링 패드가 눌리고, 나간 양에서 눌린 양과 힘이 나옴">
+      <svg viewBox="0 0 620 232" role="img" aria-label="엄지 끝 감지 모듈이 재는 세 걸음. 엄지와 손가락을 멈추고, 끝마개를 내밀어 빈 행정 대비 전류 변화로 접촉을 판단한 뒤 행정과 출력을 제한">
         <defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-ink"/></marker></defs>
         <text x="102" y="24" font-size="15" font-weight="700" text-anchor="middle">1. 멈춤</text>
         <rect x="10" y="66" width="62" height="108" rx="12" class="f-palm"/><rect x="18" y="92" width="34" height="56" rx="5" class="f-blue"/><text x="35" y="124" font-size="12" text-anchor="middle" class="t-w">서보</text>
@@ -413,58 +459,48 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
         <rect x="338" y="86" width="7" height="68" rx="3" class="f-pad"/><polyline points="345,120 348,108 353,132 358,108 362,132 365,120" fill="none" class="s-ink" stroke-width="1.5"/><rect x="365" y="70" width="34" height="100" rx="10" class="f-palm"/>
         <text x="309" y="200" font-size="12" text-anchor="middle" class="t-m">패드만 천천히 내밂.</text><text x="309" y="217" font-size="12" text-anchor="middle" class="t-m">전류가 기준선을 넘으면 닿음</text>
         <line x1="413" y1="34" x2="413" y2="222" class="s-line" stroke-width="1.5"/>
-        <text x="516" y="24" font-size="15" font-weight="700" text-anchor="middle">3. 눌러 재기</text>
+        <text x="516" y="24" font-size="15" font-weight="700" text-anchor="middle">3. 조임 제한</text>
         <rect x="424" y="66" width="62" height="108" rx="12" class="f-palm"/><rect x="432" y="92" width="34" height="56" rx="5" class="f-blue"/><text x="449" y="124" font-size="12" text-anchor="middle" class="t-w">서보</text>
         <line x1="466" y1="120" x2="510" y2="120" class="s-ink" stroke-width="2" marker-end="url(#ah2)"/>
         <rect x="504" y="78" width="9" height="84" rx="4" fill="none" class="s-muted" stroke-width="1.2" stroke-dasharray="3 3"/>
         <rect x="512" y="78" width="9" height="84" rx="4" class="f-pad"/>
         <rect x="522" y="86" width="30" height="68" rx="6" class="f-obj"/>
         <rect x="553" y="86" width="7" height="68" rx="3" class="f-pad"/><polyline points="560,120 562,108 565,132 568,108 570,132 572,120" fill="none" class="s-ink" stroke-width="1.5"/><rect x="572" y="70" width="34" height="100" rx="10" class="f-palm"/>
-        <line x1="508.5" y1="62" x2="516.5" y2="62" class="s-ink" stroke-width="1.5"/><text x="512.5" y="54" font-size="13" font-weight="700" text-anchor="middle">s</text>
-        <text x="516" y="200" font-size="12" text-anchor="middle" class="t-m">닿은 뒤 나간 양 s = 눌린 양.</text><text x="516" y="217" font-size="12" text-anchor="middle" class="t-m">힘 = 맞은편 패드 강성 × s</text>
+        <text x="516" y="200" font-size="12" text-anchor="middle" class="t-m">닿은 뒤 행정과 출력을 제한.</text><text x="516" y="217" font-size="12" text-anchor="middle" class="t-m">저울로 모터 신호를 따로 보정</text>
       </svg>
     </div>
     <div class="kv">
-      <div><b>닿음</b><span>패드를 0.5–1 mm/s로 내밀다가 전류가 빈 행정에서 재 둔 기준선을 넘는 순간입니다. 움직이며 재서 기어 마찰은 일정한 바탕값이 됩니다.</span></div>
-      <div><b>눌린 양</b><span>닿은 순간을 0으로 두고 패드가 더 나간 양입니다. 손가락 관절을 거치지 않아 링크 유격이 섞이지 않습니다. 한 칸 0.22 mm.</span></div>
-      <div><b>힘</b><span>맞은편 손가락의 TPU 패드(약 680 N/m)가 저울입니다. 단단한 물체는 강성 × 나간 양으로 한 칸 약 0.15 N. 무른 물체는 서보 출력–힘 보정표로 읽고, 두 값의 차이로 무른 정도를 압니다.</span></div>
-      <div><b>수직 힘</b><span>닿는 면이 평평해서 물체가 둥글어도 닿는 점의 법선이 면에 수직입니다. 얇은 판스프링 두 장이 패드를 면에 수직으로만 움직이게 잡아, 옆으로 미는 힘과 치우쳐 닿은 모멘트는 판스프링이 받습니다. 핀이 없어 마찰과 유격이 없습니다.</span></div>
-      <div><b>단단한 손끝</b><span>강체, 하네스, 무거운 물체에는 패드를 끝까지 당겨 붙입니다. 이때 겉모양은 기본 엄지와 같습니다.</span></div>
-      <div><b>숫자</b><span>서보 1 rad = 패드 43 mm, 행정 2 mm, 순간 약 5 N, 연속 약 1.7 N. 힘 눈금 0.15–0.3 N은 추정이라 서보 1개와 저울로 먼저 확인합니다.</span></div>
-      <div><b>규칙</b><span>이 서보는 키트 밖 부품이라 주최 측에 써도 되는지 묻습니다. 안 되면 검지 뿌리 액추에이터를 출력 모드로 써서 대신합니다 (힘 오차 약 ±0.25–0.3 N).</span></div>
+      <div><b>닿음</b><span>끝마개를 천천히 내밀면서 빈 행정 대비 전류 변화를 봅니다. 문턱과 반복성은 시제품에서 확인합니다.</span></div>
+      <div><b>행정</b><span>서보 위치는 끝마개 이동 범위를 제한하는 데 씁니다. 접촉 뒤 이동에는 물체가 밀리거나 변형된 양도 섞입니다.</span></div>
+      <div><b>힘</b><span>실제 파지 자세에서 전류·PWM과 저울 값을 함께 기록해 보정합니다. 0–2 N 범위에서 절대 오차 0.3 N 이하는 실물 검증 목표입니다.</span></div>
+      <div><b>힘 방향</b><span>판스프링 두 장이 둥근 끝마개를 엄지 길이 방향으로 안내합니다. 닿는 점에 따라 힘 방향이 달라지므로 시제품과 저울로 보정할 계획입니다.</span></div>
+      <div><b>단단한 손끝</b><span>강체, 하네스, 무거운 물체에는 패드를 끝까지 당겨 붙입니다. 이때 끝마개는 안쪽 정지 위치에 둡니다.</span></div>
+      <div><b>숫자</b><span>서보 1 rad당 감지부 이동 약 41 mm, 최대 행정 2 mm입니다. 실제 연속 출력과 접촉 문턱은 시험으로 정합니다.</span></div>
+      <div><b>규칙</b><span>이 서보는 키트 밖 부품이라 주최 측에 써도 되는지 묻습니다. 안 되면 검지 뿌리 액추에이터를 출력 제한을 적용하고 저울로 보정합니다.</span></div>
     </div>
   </section>
 </div></div>
 
-<div class="band" style="padding-top:0"><div class="wrap">
-  <h2>엄지 끝: 기본 모양과 작은 서보를 넣은 모양</h2>
-  <a class="shot" href="thumb_v8.png"><img src="thumb_v8.png" alt="기본 MIDAS 엄지 끝과 작은 서보를 넣은 엄지 끝을 손바닥 쪽과 옆에서 나란히 본 그림. 패드 둘레와 손끝은 같고 닿는 면만 평평하며, 서보가 든 손등 쪽 껍데기가 조금 각짐. 속에는 파란 서보, 주황 링크, 패드를 잡는 노란 판스프링 두 장이 있음"></a>
-  <p class="cap">모양 확인용입니다. 패드 둘레와 손끝은 기본 그대로이고 길이와 두께도 같습니다. 닿는 면만 14 × 16 mm로 평평합니다. 폭은 25.8 → 27.0 mm이고, 손등 쪽 먼 모서리가 2–3 mm 각집니다. 세 자세(붙임, 띄움, 바깥 끝)에서 부품끼리 겹치지 않습니다.</p>
+<div class="band anchor" id="thumb-comparison" style="padding-top:0"><div class="wrap">
+  <h2>엄지 끝: 기본 모양과 감지부 행정 비교</h2>
+  <p><a href="thumb_tip_v10.png">손끝 확대 그림 열기</a></p>
+  <a class="shot" href="thumb_v10.png" download="엄지끝_비교_v10.png"><img src="thumb_v10.png" alt="기본 MIDAS 엄지와 v10을 비교한 그림. 둥근 끝마개를 붙였을 때와 2 mm 내밀었을 때, 서보와 판스프링이 보이는 내부 비교"></a>
+  <p class="cap">v10은 기본 엄지 끝을 3 mm 연장했고, 둥근 끝마개가 엄지 길이 방향으로 최대 2 mm 움직입니다. 외피와 고정 패드의 바깥선을 하나로 맞추고, 끝마개 쪽으로 완만하게 좁혔습니다. 붙인 상태에서 끝마개와 고정 외피 사이에는 0.3 mm 여유가 있습니다. 이상적인 링크 계산에서 서보 출력축 약 2.8°가 2 mm 행정에 해당합니다. 실물 2 mm 행정은 판스프링 고정부를 수정한 뒤 확인할 항목입니다.</p>
 </div></div>
 
 <div class="band" style="padding-top:0"><div class="wrap">
-  <h2>힘을 읽는 세 가지 길과 물체가 요구하는 힘</h2>
-  <p class="sub">한 눈금(로그) 위에 놓으면, 깨지기 쉬운 물체가 요구하는 작은 힘은 엄지 감지 모듈과 손가락 패드가, 큰 힘은 모터 전류가 맡는다는 것이 보입니다.</p>
+  <h2>물체별 파지 힘 참고값</h2>
+  <p class="sub">손끝 하나에 걸리는 힘과 물체가 손상되는 한계를 비교한 설계 참고값입니다. 조임 설정은 실물 시험에서 정합니다.</p>
   <div class="dia wide">
-    <svg viewBox="0 0 1000 362" role="img" aria-label="힘 눈금 0.1 N부터 40 N까지. 엄지 감지 모듈은 0.15에서 1.7 N 연속, 5 N 순간(추정). 손가락 패드 눌림은 2 N까지. 모터 전류는 0.5 N 위부터. 감자칩은 0.2에서 0.5 N으로 쥐고 상한 1 N, 작은 강체 0.3에서 1 N, 달걀 1에서 2.5 N이고 상한 5 N, 빈 컵은 1에서 3 N에서 찌그러짐, 물 부은 컵라면은 한쪽 9 N, 1 kg 손끝 집기는 17.7 N">
+    <svg viewBox="0 0 1000 232" role="img" aria-label="힘 눈금 0.1 N부터 40 N까지. 감자칩은 0.2에서 0.5 N으로 쥐고 상한 1 N, 작은 강체 0.3에서 1 N, 달걀 1에서 2.5 N이고 상한 5 N, 빈 컵은 1에서 3 N에서 찌그러짐, 물 부은 컵라면은 한쪽 9 N, 1 kg 손끝 집기는 17.7 N">
       <g class="s-line" stroke-width="1">
-        <line x1="170" y1="32" x2="170" y2="334"/><line x1="262.6" y1="32" x2="262.6" y2="334"/><line x1="384.9" y1="32" x2="384.9" y2="334"/><line x1="477.5" y1="32" x2="477.5" y2="334"/><line x1="570" y1="32" x2="570" y2="334"/><line x1="692.4" y1="32" x2="692.4" y2="334"/><line x1="784.9" y1="32" x2="784.9" y2="334"/><line x1="877.5" y1="32" x2="877.5" y2="334"/><line x1="970" y1="32" x2="970" y2="334"/>
+        <line x1="170" y1="32" x2="170" y2="204"/><line x1="262.6" y1="32" x2="262.6" y2="204"/><line x1="384.9" y1="32" x2="384.9" y2="204"/><line x1="477.5" y1="32" x2="477.5" y2="204"/><line x1="570" y1="32" x2="570" y2="204"/><line x1="692.4" y1="32" x2="692.4" y2="204"/><line x1="784.9" y1="32" x2="784.9" y2="204"/><line x1="877.5" y1="32" x2="877.5" y2="204"/><line x1="970" y1="32" x2="970" y2="204"/>
       </g>
       <g font-size="12" text-anchor="middle" class="t-m">
         <text x="170" y="24">0.1 N</text><text x="262.6" y="24">0.2</text><text x="384.9" y="24">0.5</text><text x="477.5" y="24">1</text><text x="570" y="24">2</text><text x="692.4" y="24">5</text><text x="784.9" y="24">10</text><text x="877.5" y="24">20</text><text x="970" y="24">40 N</text>
       </g>
-      <text x="10" y="54" font-size="13" font-weight="700">힘을 읽는 길</text>
-      <text x="160" y="77" font-size="13" text-anchor="end">엄지 감지 모듈</text>
-      <rect x="224.1" y="64" width="324.2" height="18" rx="3" class="f-blue"/><rect x="548.3" y="64" width="144.1" height="18" rx="3" class="f-blue" opacity=".35"/>
-      <text x="702" y="77" font-size="12" class="t-m">눈금 0.15 N, 연속 1.7 N, 순간 5 N (추정)</text>
-      <text x="160" y="105" font-size="13" text-anchor="end">손가락 패드 눌림</text>
-      <rect x="170" y="92" width="400" height="18" rx="3" class="f-pad"/>
-      <text x="580" y="105" font-size="12" class="t-m">3 mm 눌리면 2 N</text>
-      <text x="160" y="133" font-size="13" text-anchor="end">모터 전류</text>
-      <rect x="262.6" y="120" width="122.3" height="18" rx="3" class="f-acc" opacity=".25"/><rect x="384.9" y="120" width="585.1" height="18" rx="3" class="f-acc"/>
-      <text x="262.6" y="154" font-size="12" class="t-m">0.2–0.5 N 아래는 기어 마찰에 묻힘</text>
-      <text x="10" y="182" font-size="13" font-weight="700">물체가 요구하는 힘 (손끝 하나)</text>
-      <text x="160" y="203" font-size="13" text-anchor="end">감자칩</text>
+      <g transform="translate(0,-130)">
+            <text x="160" y="203" font-size="13" text-anchor="end">감자칩</text>
       <rect x="262.6" y="192" width="122.3" height="14" rx="3" class="f-obj"/><line x1="477.5" y1="187" x2="477.5" y2="211" class="s-ink" stroke-width="3"/><text x="485" y="203" font-size="12" class="t-m">상한 1 N</text>
       <text x="160" y="229" font-size="13" text-anchor="end">작은 강체</text>
       <rect x="316.7" y="218" width="160.8" height="14" rx="3" class="f-obj"/>
@@ -478,9 +514,10 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
       <circle cx="861.2" cy="329" r="7" class="f-warn"/><text x="874" y="333" font-size="12" class="t-m">17.7 N</text>
       <line x1="619.6" y1="186" x2="619.6" y2="340" class="s-ink" stroke-width="1.5" stroke-dasharray="5 4"/>
       <text x="619.6" y="356" font-size="12" text-anchor="middle">엄지 관절이 계속 낼 수 있는 힘 약 3 N</text>
+      </g>
     </svg>
   </div>
-  <p class="cap">빨간 표시는 그대로 쥐면 안 되는 경우입니다. 빈 컵은 손끝당 1–1.5 N으로 묶고 둘레로 펼쳐 쥐며, 물 부은 컵라면은 테두리에 걸거나 밑을 받치고, 무거운 물체는 감싸 쥡니다. 엄지 감지 모듈의 값은 서보를 재기 전의 추정입니다.</p>
+  <p class="cap">빨간 표시는 그대로 쥐면 안 되는 경우입니다. 빈 컵은 손끝당 1–1.5 N으로 묶고 둘레로 펼쳐 쥐며, 물 부은 컵라면은 테두리에 걸거나 밑을 받치고, 무거운 물체는 감싸 쥡니다.</p>
 </div></div>
 
 <div class="band" style="padding-top:0"><div class="wrap two">
@@ -524,10 +561,10 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
   <h2>물성별 어려운 점, 쥐는 법, 시뮬레이션 모형</h2>
   <div class="mat">
     <div class="card" style="--c:#495057"><h3>강체</h3><div class="ex">건전지, 페트병 뚜껑, 볼트·너트, 물 든 페트병</div><div class="hard">작은 것은 가볍지만 좁은 접촉이 비틀림을 못 버텨 돌고, 누운 원통은 구릅니다. 무거운 것은 엄지 모터의 열이 막습니다.</div><div class="how">작으면 옆 집기 0.3–1 N, 0.2 kg 넘으면 감싸 쥐기. 엄지 패드는 당겨 붙임</div><div class="sim">모형: 기본 도형, 스캔 메시 + 볼록 분해. 재는 값: 무게, 마찰</div></div>
-    <div class="card" style="--c:#e8590c"><h3>취성물</h3><div class="ex">감자칩, 과자, 달걀</div><div class="hard">깨지기 전에 알아챌 변형이 거의 없고, 깨지는 힘이 개체마다 크게 다릅니다.</div><div class="how">옆 집기. 검지를 받침으로 세우고 엄지 감지 패드를 내밀어 0.3 N부터 쥠. 칩 상한 1 N, 달걀 5 N</div><div class="sim">모형: 강체 + 깨짐 힘 문턱(물체마다 뽑음). 재는 값: 깨짐 힘</div></div>
+    <div class="card" style="--c:#e8590c"><h3>취성물</h3><div class="ex">감자칩, 과자, 달걀</div><div class="hard">깨지기 전에 알아챌 변형이 거의 없고, 깨지는 힘이 개체마다 크게 다릅니다.</div><div class="how">옆 집기. 검지를 받침으로 세우고 엄지 끝마개를 내밀어 접촉 판단. 조임 설정은 저울로 보정한 뒤 적용</div><div class="sim">모형: 강체 + 깨짐 힘 문턱(물체마다 뽑음). 재는 값: 깨짐 힘</div></div>
     <div class="card" style="--c:#0ca678"><h3>유연체</h3><div class="ex">스펀지, 빈 컵, 컵라면, 휴지, 수건</div><div class="hard">패드만큼 무르거나 더 물러서 힘이 천천히 오르고, 쥐고 있으면 힘이 풀립니다. 빈 컵은 1–3 N에서 찌그러집니다.</div><div class="how">무르면 카메라 폭 기준 변형 한계로, 컵은 둘레 펼치기 + 손끝당 1–1.5 N, 천은 기울여 집기</div><div class="sim">모형: 스프링 고리, 컵은 경첩 고리. 재는 값: 힘–눌림 곡선, 완화</div></div>
     <div class="card" style="--c:#1c6fd1"><h3>케이블 하네스</h3><div class="ex">전선 다발 + 커넥터, USB 케이블</div><div class="hard">쥐는 힘은 작아도 됩니다. 끝을 쥐면 처진 무게의 모멘트를 마찰로만 버텨 돌아 빠집니다.</div><div class="how">옆 집기로 커넥터의 평평한 옆면이나 다발 가운데. 엄지 패드는 당겨 붙임. 들림은 뜬 점의 수로 확인</div><div class="sim">모형: 관절 사슬 + 커넥터 상자. 재는 값: m당 무게, 처짐, 감쇠</div></div>
-    <div class="card" style="--c:#868e96"><h3>당일 공개</h3><div class="ex">미리 알 수 없음</div><div class="hard">물체마다 따로 맞춰 둘 수 없습니다.</div><div class="how">가장 가까운 틀, 엄지 감지 패드로 닿음을 재고 0.3 N부터 올림. 실패하면 각도나 틀을 바꿔 최대 3번</div><div class="sim">빠르게 스캔해 시뮬레이션에 넣고 틀과 접근 각도를 미리 확인</div></div>
+    <div class="card" style="--c:#868e96"><h3>당일 공개</h3><div class="ex">미리 알 수 없음</div><div class="hard">물체마다 따로 맞춰 둘 수 없습니다.</div><div class="how">가장 가까운 틀, 엄지 감지부로 접촉을 판단하고 낮은 조임 한계에서 시작. 실패하면 각도나 틀을 바꿔 최대 3번</div><div class="sim">빠르게 스캔해 시뮬레이션에 넣고 틀과 접근 각도를 미리 확인</div></div>
   </div>
 </div></div>
 
@@ -537,7 +574,7 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
   <div class="goals">
     <div class="goal"><div class="v">5종 + 당일</div><div class="l">파지 가능 물체, 그리퍼 교체 없이</div></div>
     <div class="goal"><div class="v">18 / 20회</div><div class="l">물성별 파지 성공률 (90 %)</div></div>
-    <div class="goal key"><div class="v">0.3 N 이하</div><div class="l">손끝 힘 추정 오차 (손끝 힘 2 N 이하 구간)</div></div>
+    <div class="goal key"><div class="v">0.3 N 이하</div><div class="l">손끝 힘 추정 오차 목표 (0–2 N, 저울로 실물 검증)</div></div>
     <div class="goal"><div class="v">1 kg · 200 g</div><div class="l">최대 파지 무게 (감싸 쥐기 · 손끝 집기, 마찰계수 0.5 이상)</div></div>
     <div class="goal"><div class="v">100 mm 이상</div><div class="l">최대 개구 폭</div></div>
     <div class="goal"><div class="v">1초 이하</div><div class="l">개폐 1사이클</div></div>
@@ -552,7 +589,7 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
   <div class="scroll"><table>
     <tr><th>바탕</th><td>MIDAS Hand(arXiv 2607.14487). 손가락 4개, 다이나믹셀 XM335 직결, 끝 관절 링크 연동</td></tr>
     <tr><th>모터</th><td>엄지 1 + 손가락 3. 구동 관절 13개(엄지 4 + 손가락 3 × 2 + 벌림 3)는 지급 액추에이터로 하나의 통신 버스. 엄지 끝 감지용 초소형 서보 1개는 따로</td></tr>
-    <tr><th>엄지 끝 감지 모듈</th><td>끝 마디 안의 초소형 서보(23 × 12 × 25 mm급)가 닿는 면이 평평한 패드(14 × 16 mm)를 면에 수직으로 내밂. 패드는 판스프링 두 장이 잡음. 손가락을 멈추고 패드만 움직여 닿음, 눌린 양, 힘을 잼. 단단한 물체에는 패드를 당겨 붙임. 겉 크기는 기본 엄지와 같고 폭만 25.8 → 27.0 mm</td></tr>
+    <tr><th>엄지 끝 감지 모듈</th><td>끝 마디 안의 초소형 서보(23 × 12 × 25 mm급)가 맨 끝의 둥근 감지부를 엄지 길이 방향으로 2 mm 내밂. 판스프링 두 장이 끝마개를 안내. 손가락을 멈추고 끝마개만 움직여 빈 행정 대비 전류 변화로 닿음을 판단. 단단한 물체에는 끝마개를 당겨 붙임. IP 축부터 손끝까지 40.7 → 43.7 mm(CAD v10)</td></tr>
     <tr><th>손가락 끝 패드</th><td>MIDAS 촉각 센서 자리(15 × 20 × 10 mm)에 TPU 95A 판스프링 패드(폭 10 · 길이 8 mm 판 4개, 두께 1.1 mm, 약 680 N/m). 1.0·1.1·1.2 mm 시편을 재서 확정</td></tr>
     <tr><th>끝 관절</th><td>교차 4절 링크로 가운데 관절에 연동. 모터 하나로 두 관절이 사람 손가락처럼 함께 굽음</td></tr>
     <tr><th>벌림</th><td>손가락마다 서보 직결</td></tr>
@@ -617,7 +654,7 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
       <div><b>액추에이터가 커서 손가락에 안 들어감</b><span>모터를 손바닥에 두고 링크를 늘려 연결</span></div>
       <div><b>3D 출력 링크의 핀 유격·마모</b><span>금속 핀으로 줄이고, 켤 때마다 자동 원점으로 보정</span></div>
       <div><b>TPU 패드가 닳거나 강성이 바뀜</b><span>같은 설정의 예비 패드로 갈고 탁자 누르기로 다시 보정</span></div>
-      <div><b>기어 마찰로 전류 힘 추정이 흔들림</b><span>같은 방향으로 조여 들어가고, 작은 힘은 패드 눌림과 엄지 감지 모듈로 읽음</span></div>
+      <div><b>기어 마찰로 전류 힘 추정이 흔들림</b><span>같은 방향으로 천천히 조여 들어가며 전류·PWM 한계와 닫힘을 제한</span></div>
       <div><b>시뮬레이션과 실물이 어긋남</b><span>같은 명령으로 비교해 모델과 제어 값을 고침</span></div>
       <div><b>엄지 감지용 서보(키트 밖 부품)가 허용되지 않음</b><span>검지 뿌리 액추에이터를 출력 모드로 써서 쥐는 힘을 정함</span></div>
       <div><b>모터 전류가 토크에 직선이 아닐 수 있음</b><span>모터 받은 첫날 추로 확인. 아니면 모터 출력을 토크 신호로 씀</span></div>
@@ -654,25 +691,27 @@ svg .s-obj{stroke:light-dark(#8aa1b8,#6f8298)}
 
 <div class="band anchor" id="answers" style="padding-top:0"><div class="wrap">
   <h2>지원서 원문</h2>
+  <p><a href="application.pdf">지원서 PDF 열기</a></p>
   <p class="sub">제출할 답입니다. 막대는 글자 수 한도(공백 포함) 대비 쓴 양입니다.</p>
   
   <details data-k="motive-1" data-lim="500"><summary><span><span class="sec">지원동기 및 목표 1</span>본 경진대회에 지원한 동기</span><span class="meter"><span><span class="mn">451</span> / 500자</span><i><b style="width:90.2%"></b></i></span></summary><div class="body">저희 팀원들은 로보티즈 근무와 마트 환경 휴머노이드 챌린지를 각자 경험하며, 시뮬레이션에서 학습한 동작을 실물로 옮기는 sim2real과 모양·무게·물성이 제각각인 비정형 물체의 파지를 고민해 왔습니다. 특히 마트 환경 챌린지에서 컵라면처럼 얇고 무른 용기를 잡을 때, 힘이 조금만 넘쳐도 찌그러지고 모자라면 미끄러졌습니다. 처음에는 이를 제어 단에서 풀려 했지만, 손이 지금 얼마의 힘을 내는지 정확히 알 수 없는 구조에서는 제어만으로 넘기 어려웠고, 하드웨어 단계부터 힘 추정을 고려한 설계가 필요하다는 데 공감하게 되었습니다. 산업 현장에 들어갈 휴머노이드 손이 마주한 문제를 현대모비스가 제공하는 액추에이터로 직접 풀어 볼 수 있다는 점도 지원 이유 중 하나입니다. 또한 그리퍼 기구, 제어, 통합 각 분야에서 실무에 쓰이는 최신 기법을 익히고 결과로 검증하며 전공 지식을 깊게 하고자 지원했습니다.</div></details>
   <details data-k="motive-2" data-lim="300"><summary><span><span class="sec">지원동기 및 목표 2</span>도전하고 싶은 것과 이루고자 하는 목표</span><span class="meter"><span><span class="mn">300</span> / 300자</span><i><b style="width:100.0%"></b></i></span></summary><div class="body">다섯 가지 물성을 그리퍼 하나로 교체 없이 잡는 것이 목표입니다. 구동 관절마다 모터를 두어 물체 모양에 맞게 자세를 잡고, 엄지 끝에 감지 전용 소형 서보를 두어 힘 센서 없이도 깨지기 쉬운 물체를 작은 힘으로 정확히 쥐겠습니다. 동력은 기어 대신 링크로 전달해 충격에 강하게 하고, 구동부를 모듈화해 빠르게 교체하겠습니다. 이를 한 시스템으로 통합하고, 시뮬레이션에서는 명령한 토크가 그대로 손끝 힘이 되지만 실물에서는 기어 마찰과 백래시로 덜 나오는 차이를 같은 명령에서 재어 sim2real 간극이 줄었음을 수치로 확인하겠습니다.</div></details>
   <details data-k="task-1" data-lim="800"><summary><span><span class="sec">과제 이해 1</span>물성별 예상 물체와 잡을 때 어려운 점</span><span class="meter"><span><span class="mn">799</span> / 800자</span><i><b style="width:99.9%"></b></i></span></summary><div class="body">본선은 매니퓰레이터로 물체를 옮기는 미션으로 예상합니다. 강체(건전지, 페트병 뚜껑, 볼트·너트)는 가볍지만 좁은 접촉이 비틀림을 못 버텨 쥔 축으로 돌고, 누운 원통은 구르며, 얇은 부품은 손끝이 탁자를 타고 밑으로 들어가야 합니다. 유연체(스펀지, 휴지 뭉치, 천, 컵라면 용기)는 강성이 손끝 패드와 비슷하거나 낮아 닿는 순간이 힘에 늦게 드러납니다. 스펀지는 응력이 거의 일정한 압축 구간과 응력 완화로 위치가 힘을 정하지 못하고, 얇은 벽 컵라면 용기는 손끝 몇 N 에 좌굴하나 물을 부으면 미끄럼을 막을 힘이 더 큽니다. 케이블 하네스(충전 케이블, 커넥터 달린 자동차 하네스)는 무게에 비해 굽힘 강성이 작아 쥔 점에서 15–35 cm 밖은 처지고 소성으로 굽은 모양이 남습니다. 전선은 중심 높이(탁자 위 1–3 mm) 밑을 손끝 모서리로 집어야 하고, 옆에서 끝을 쥐면 처진 무게의 모멘트를 마찰로만 버텨 돌아 빠지기 쉽습니다. 취성물은 감자칩, 과자, 계란처럼 항복 없이 바로 파단되어 깨지기 전 알아챌 변형이 거의 없습니다. 쥐는 힘은 미끄럼을 막는 최소 힘과 파단 하중 사이여야 하는데, 파단 하중은 개체마다 편차가 큽니다. 접촉 면적이 좁으면 같은 힘에도 국부 응력이 커지고 닿는 속도가 크면 최대 힘이 커지므로 둘 다 조절해야 합니다. 당일 공개 물체는 자세 맞추기, 닿음 감지, 정한 힘으로 조이기의 같은 흐름으로 대응하고, 팔이 가속해도 쥔 힘을 유지해야 합니다. 물성마다 필요한 힘과 실패 방식이 달라, 설계 단계부터 접촉과 힘을 감지하며 작은 힘부터 큰 힘까지 정확히 내는 것이 가장 중요합니다.</div></details>
-  <details data-k="design-1" data-lim="800"><summary><span><span class="sec">설계 방향 1</span>그리퍼의 구조와 작동 원리</span><span class="meter"><span><span class="mn">778</span> / 800자</span><i><b style="width:97.2%"></b></i></span></summary><div class="body">저희 그리퍼는 공개 다관절 손인 MIDAS Hand를 바탕으로 한 엄지 1개와 손가락 3개의 네 손가락 손입니다. 구동 관절마다 액추에이터를 하나씩 두고, 모터 밖에는 기어 없이 직결과 링크로만 힘을 전달해 기어 마찰과 백래시를 줄입니다. 손가락마다 뿌리 관절과 가운데 관절에 모터가 있고, 끝 관절은 교차 4절 링크로 가운데 관절에 연동되어 함께 굽습니다. 벌림도 손가락마다 서보를 직결합니다. 구동 관절은 엄지 4, 손가락 6, 벌림 3의 13개입니다. 여기에 엄지 끝 마디 안에 감지 전용 소형 서보를 더합니다. 이 서보는 평행하게 안내된 패드만 면에 수직으로 내밉니다. 손가락을 멈춘 채 패드를 천천히 내밀어 전류가 오르는 순간을 닿음으로 알고, 그 뒤 패드가 나간 양으로 물체가 눌린 정도와 쥐는 힘을 잽니다. 손가락 관절을 거치지 않아 링크 유격이 섞이지 않습니다. 단단하거나 무거운 물체에는 패드를 끝까지 당겨 단단한 손끝으로 씁니다. 손가락 끝에는 촉각 센서 대신 강성을 미리 잰 TPU 판스프링 패드를 넣어, 눌린 양으로 작은 힘을 읽고 닿는 순간의 힘 튐을 줄입니다. 쥘 때는 물체에 맞는 쥐는 틀로 다가가, 밀리면 물러나는 순응 제어로 손가락을 천천히 닫습니다. 닿은 뒤에는 무른 정도를 읽어 목표 힘이나 변형 한계로 쥡니다. 들어 올린 뒤 멈춰 매니퓰레이터 관절 값으로 무게를 읽어 조일 힘을 정하고, 옮기다 쥔 힘이 빠지면 더 조입니다. 손가락은 각각 독립된 모듈로 나사 2개를 풀고 밀어 빼면 갈아 끼울 수 있어, 지급 액추에이터 수에 맞춰 손가락 수를 조절합니다.</div></details>
-  <details data-k="design-2" data-lim="400"><summary><span><span class="sec">설계 방향 2</span>시중의 다른 그리퍼와 다른 점</span><span class="meter"><span><span class="mn">385</span> / 400자</span><i><b style="width:96.2%"></b></i></span></summary><div class="body">시중의 전동 그리퍼는 모터 전류로 쥐는 힘의 상한만 정하거나, 정확한 힘을 알려면 힘·토크 센서나 촉각 센서를 달아야 해 비싸고 충격에 약합니다. 구동 모터의 전류에는 구동 토크와 기어 마찰이 섞여 작은 접촉 힘이 묻히기 때문입니다. 저희는 엄지 끝 마디 안에 감지 전용 소형 서보를 두어 구동과 감지를 나눕니다. 손가락을 멈추고 이 서보가 패드만 수직으로 내밀어, 닿는 순간과 닿은 뒤 눌린 양을 그 자리에서 잽니다. 움직이며 재므로 기어 마찰은 일정한 바탕값이 되고 손가락 링크의 유격도 섞이지 않습니다. 맞은편 손가락 끝에는 강성을 아는 TPU 판스프링 패드를 넣어, 패드가 나간 양으로 쥐는 힘을 압니다. 힘 센서 없이 모터 값만으로 감자칩부터 1 kg 물체까지 한 손으로 쥡니다.</div></details>
-  <details data-k="design-4" data-lim="500"><summary><span><span class="sec">설계 방향 4</span>액추에이터를 지급받는다면 어떻게 활용할 계획인가요?</span><span class="meter"><span><span class="mn">441</span> / 500자</span><i><b style="width:88.2%"></b></i></span></summary><div class="body">지급 액추에이터는 구동 관절 13개에 하나씩 직결합니다. 손가락 모듈마다 뿌리·가운데 관절용 2개와 벌림용 1개, 엄지 4개를 두고, 모두 하나의 통신 버스로 묶어 위치와 전류를 한 번에 읽고 씁니다. 구동 관절은 목표 위치와 전류 한계를 함께 주는 전류 기반 위치 제어로 움직이고, 그 위에서 추정한 손끝 힘만큼 목표 위치를 고치는 순응 제어를 돌립니다. 엄지 끝 감지 모듈에는 초소형 서보 하나를 따로 쓰려 하며, 가능 여부를 주최 측에 확인하겠습니다. 로보티즈에서 휴머노이드 관절 마찰을 실측해 시뮬레이션에 반영해 본 경험을 살려, 제작 초기에 액추에이터마다 마찰, 백래시, 응답 지연, 전류–토크 관계를 추로 측정해 모델에 넣고, 패드 눌림으로 힘 보정표를 만듭니다. 오래 쥘 때는 온도를 읽어 과열 전에 전류 한계를 낮춥니다. 지급 수량이 적으면 손가락 모듈 수를 줄여 맞춥니다.</div></details>
-  <details data-k="design-5" data-lim="600"><summary><span><span class="sec">설계 방향 5</span>(1) 잡아 옮기는 동작 순서와 조절 방법 (2) 제어 알고리즘과 흐름</span><span class="meter"><span><span class="mn">600</span> / 600자</span><i><b style="width:100.0%"></b></i></span></summary><div class="body">(1) 카메라로 물체의 위치·크기·종류를 구해 쥐는 틀을 고릅니다. 작은 강체와 취성물은 손바닥을 세워 옆에서 집고, 무거운 물체와 스펀지는 감싸 쥐며, 컵은 손가락을 둘레로 펼쳐 쥡니다. 물체 앞까지 다가가 손가락을 천천히 닫고, 닿으면 무른 정도를 읽습니다. 단단한 물체는 목표 힘으로, 무른 물체는 카메라로 잰 폭 기준의 변형 한계로, 취성물은 엄지 감지 모듈이 정한 작은 힘으로 쥡니다. 조금 들어 카메라로 들렸는지 확인하고, 멈춰서 매니퓰레이터로 무게를 읽어 조일 힘을 정합니다. 옮기다 쥔 힘이 빠지면 더 조이고, 바닥에 닿으면 힘을 풉니다. 당일 공개 물체는 가까운 틀로 작은 힘부터 올립니다.
-(2) 상태 기계가 인식부터 놓기·확인까지 단계를 넘기고, 실패하면 접근 각도나 틀을 바꿔 다시 시도합니다. 팔은 역기구학 위치 제어로 움직입니다. 손가락은 모터 전류와 패드 눌림으로 손끝 힘을 추정해 그 힘만큼 손끝 목표 위치를 고치는 순응 제어(어드미턴스)로 움직여, 밀리면 물러나는 스프링처럼 닿습니다. 단계마다 강성과 목표 힘만 바꾸고, 맨 아래 모터는 전류 기반 위치 제어로 돕니다. 틀과 제어 값은 물성별 물체 모형을 넣은 시뮬레이션에서 먼저 다듬습니다.</div></details>
-  <details data-k="design-6" data-lim="300"><summary><span><span class="sec">설계 방향 6</span>제작 시 예상되는 문제와 대응 방법</span><span class="meter"><span><span class="mn">298</span> / 300자</span><i><b style="width:99.3%"></b></i></span></summary><div class="body">첫째, 지급 액추에이터가 커서 손가락 안에 들어가지 않으면 모터를 손바닥에 두고 링크를 늘려 연결합니다. 둘째, 3D 출력 링크의 핀 유격과 마모는 금속 핀으로 줄이고 켤 때마다 자동 원점으로 보정합니다. 셋째, TPU 패드가 닳거나 강성이 바뀌면 같은 설정으로 출력한 예비 패드로 갈고 탁자 누르기로 다시 보정합니다. 넷째, 기어 마찰로 전류 힘 추정이 흔들리면 같은 방향으로 조여 들어가고, 작은 힘은 패드 눌림과 엄지 감지 모듈로 읽습니다. 다섯째, 시뮬레이션과 실물이 어긋나면 같은 명령으로 비교해 모델과 제어 값을 고칩니다.</div></details>
+  <details data-k="design-1" data-lim="800"><summary><span><span class="sec">설계 방향 1</span>그리퍼의 구조와 작동 원리</span><span class="meter"><span><span class="mn">733</span> / 800자</span><i><b style="width:91.6%"></b></i></span></summary><div class="body">저희 그리퍼는 공개 다관절 손인 MIDAS Hand를 바탕으로 한 엄지 1개와 손가락 3개의 네 손가락 손입니다. 구동 관절마다 액추에이터를 하나씩 두고, 모터 밖에는 기어 없이 직결과 링크로만 힘을 전달해 기어 마찰과 백래시를 줄입니다. 손가락마다 뿌리 관절과 가운데 관절에 모터가 있고, 끝 관절은 교차 4절 링크로 가운데 관절에 연동되어 함께 굽습니다. 벌림도 손가락마다 서보를 직결합니다. 구동 관절은 엄지 4, 손가락 6, 벌림 3의 13개입니다. 엄지 끝 마디 안의 감지 전용 소형 서보가 엄지 맨 끝의 감지부를 길이 방향으로 2 mm 내밉니다. 손가락을 멈춘 채 감지부를 내밀고, 전류가 빈 행정 기준을 넘는지로 접촉을 판단합니다. 쥐는 힘은 실제 자세에서 저울로 보정한 모터 신호로 추정할 계획입니다. 단단하거나 무거운 물체에는 감지부를 당겨 단단한 손끝으로 씁니다. 손가락 끝에는 촉각 센서 대신 강성을 미리 잰 TPU 판스프링 패드를 넣어, 접촉 충격을 줄이고 물체가 미끄러지지 않게 돕습니다. 쥘 때는 물체에 맞는 쥐는 틀로 다가가, 밀리면 물러나는 순응 제어로 손가락을 천천히 닫습니다. 닿은 뒤에는 물성에 맞춰 조임과 닫힘 범위를 제한합니다. 들어 올린 뒤 멈춰 매니퓰레이터 관절 값으로 무게를 읽어 조일 힘을 정하고, 옮기다 쥔 힘이 빠지면 더 조입니다. 손가락은 각각 독립된 모듈로 나사 2개를 풀고 밀어 빼면 갈아 끼울 수 있어, 지급 액추에이터 수에 맞춰 손가락 수를 조절합니다.</div></details>
+  <details data-k="design-2" data-lim="400"><summary><span><span class="sec">설계 방향 2</span>시중의 다른 그리퍼와 다른 점</span><span class="meter"><span><span class="mn">330</span> / 400자</span><i><b style="width:82.5%"></b></i></span></summary><div class="body">시중의 전동 그리퍼는 모터 전류로 쥐는 힘의 상한만 정하거나, 정확한 힘을 알려면 힘·토크 센서나 촉각 센서를 달아야 해 비싸고 충격에 약합니다. 구동 모터의 전류에는 구동 토크와 기어 마찰이 섞여 작은 접촉 힘이 묻히기 때문입니다. 저희는 엄지 끝 마디 안에 감지 전용 소형 서보를 두어 구동과 감지를 나눕니다. 손가락을 멈춘 채 엄지 맨 끝의 감지부만 내밀고, 빈 행정 전류를 기준으로 닿는 순간을 찾습니다. TPU 패드는 접촉 충격을 줄입니다. 힘 추정은 실제 파지 자세에서 저울로 모터 신호를 보정한 뒤 확인합니다. 작은 취성물부터 무거운 물체까지 한 손으로 옮기는 것이 목표입니다.</div></details>
+  <details data-k="design-4" data-lim="500"><summary><span><span class="sec">설계 방향 4</span>액추에이터를 지급받는다면 어떻게 활용할 계획인가요?</span><span class="meter"><span><span class="mn">441</span> / 500자</span><i><b style="width:88.2%"></b></i></span></summary><div class="body">지급 액추에이터는 구동 관절 13개에 하나씩 직결합니다. 손가락 모듈마다 뿌리·가운데 관절용 2개와 벌림용 1개, 엄지 4개를 두고, 모두 하나의 통신 버스로 묶어 위치와 전류를 한 번에 읽고 씁니다. 구동 관절은 목표 위치와 전류 한계를 함께 주는 전류 기반 위치 제어로 움직이고, 그 위에서 추정한 손끝 힘만큼 목표 위치를 고치는 순응 제어를 돌립니다. 엄지 끝 감지 모듈에는 초소형 서보 하나를 따로 쓰려 하며, 가능 여부를 주최 측에 확인하겠습니다. 로보티즈에서 휴머노이드 관절 마찰을 실측해 시뮬레이션에 반영해 본 경험을 살려, 제작 초기에 액추에이터마다 마찰, 백래시, 응답 지연을 측정하고, 실제 파지 자세에서 저울로 전류·PWM과 손끝 힘의 관계를 보정합니다. 오래 쥘 때는 온도를 읽어 과열 전에 전류 한계를 낮춥니다. 지급 수량이 적으면 손가락 모듈 수를 줄여 맞춥니다.</div></details>
+  <details data-k="design-5" data-lim="600"><summary><span><span class="sec">설계 방향 5</span>(1) 잡아 옮기는 동작 순서와 조절 방법 (2) 제어 알고리즘과 흐름</span><span class="meter"><span><span class="mn">571</span> / 600자</span><i><b style="width:95.2%"></b></i></span></summary><div class="body">(1) 카메라로 물체의 중심·긴 축·폭을 잽니다. 물체에 맞는 파지 틀에서 쥘 위치, 손목 방향, 손가락 예비 자세와 닫기 목표를 정합니다. 예를 들어 탁자에 누운 볼트는 몸통 가운데를 엄지와 검지로 양옆에서 집습니다. 물체 기준 목표를 로봇 좌표로 바꾸고, 손가락을 예비 자세로 벌린 채 팔을 물체 앞 대기점까지 이동시킵니다. 이어 직선으로 천천히 다가가 여유 거리에서 멈춥니다. 그 자리에서 손가락을 닫아 접촉을 확인하고, 물성에 맞는 목표 힘이나 변형 한계로 쥡니다. 조금 들어 카메라로 들림을 확인한 뒤 옮깁니다. 무게가 읽히면 멈춘 상태에서 팔 관절 값으로 추정해 힘을 조절하고, 놓을 곳에 닿으면 손가락을 엽니다.
+(2) 팔은 손목 목표 경로를 역기구학으로 관절 목표로 바꿔 추종합니다. 손가락은 전류·PWM 한계로 조임을 묶고, 힘 추정이 검증된 구간에는 순응 제어를 씁니다. 상태 기계는 접근 거리, 접촉과 들림 신호로 단계를 넘깁니다. 닿지 않으면 물체 위치를 다시 읽어 접근 각도나 틀을 바꾸고, 미끄러지면 물성 상한 안에서 목표 힘을 올려 재시도합니다. 시뮬레이션에서 틀과 제어 값을 먼저 다듬습니다.</div></details>
+  <details data-k="design-6" data-lim="300"><summary><span><span class="sec">설계 방향 6</span>제작 시 예상되는 문제와 대응 방법</span><span class="meter"><span><span class="mn">300</span> / 300자</span><i><b style="width:100.0%"></b></i></span></summary><div class="body">첫째, 지급 액추에이터가 커서 손가락 안에 들어가지 않으면 모터를 손바닥에 두고 링크를 늘려 연결합니다. 둘째, 3D 출력 링크의 핀 유격과 마모는 금속 핀으로 줄이고 켤 때마다 자동 원점으로 보정합니다. 셋째, TPU 패드가 닳거나 강성이 바뀌면 같은 설정으로 출력한 예비 패드로 갈고 저울로 모터 신호를 다시 확인합니다. 넷째, 기어 마찰로 전류 힘 추정이 흔들리면 같은 방향으로 천천히 조여 들어가고 전류·PWM 한계와 닫힘 범위를 제한합니다. 다섯째, 시뮬레이션과 실물이 어긋나면 같은 명령으로 비교해 모델과 제어 값을 고칩니다.</div></details>
   <details data-k="plan-1" data-lim="500"><summary><span><span class="sec">수행 계획 1</span>팀원별 담당 업무</span><span class="meter"><span><span class="mn">499</span> / 500자</span><i><b style="width:99.8%"></b></i></span></summary><div class="body">기구 담당은 마트 환경 휴머노이드 챌린지에서 물체 파지를 다룬 경험을 바탕으로, MIDAS Hand를 기반으로 한 손가락 모듈과 손바닥을 설계합니다. 끝 관절 교차 4절 링크, 강성을 아는 손끝 TPU 판스프링 패드, 엄지 끝 감지 모듈을 설계하고, 3D 출력과 조립, 모듈 접속부 설계를 맡습니다. 제어 담당은 로보티즈에서 휴머노이드 관절 마찰을 실측하고 시뮬레이션에 반영해 온 경험을 살려, 액추에이터별 마찰·백래시·지연과 패드의 힘–눌림 곡선을 측정하고 전류–손끝 힘 보정표를 만듭니다. 닿음 감지와 손가락 순응 제어, 물성별 쥐는 틀을 구현하고, 물체 모형을 넣은 시뮬레이션에서 이를 다듬습니다. 통합 담당은 스타트업 풀스택 개발 경험을 바탕으로 액추에이터 통신과 전원 배선, 카메라 인식, 매니퓰레이터와 그리퍼를 잇는 소프트웨어, 상태 기계와 실시간 상태 표시·기록 도구를 만듭니다. 또한 시뮬레이션과 실물을 같은 명령으로 비교하는 시험 환경을 구축해 성능 목표를 수치로 검증합니다.</div></details>
   <details data-k="plan-2" data-lim="300"><summary><span><span class="sec">수행 계획 2</span>본선 과제 제작 기간 5일의 일정과 목표</span><span class="meter"><span><span class="mn">298</span> / 300자</span><i><b style="width:99.3%"></b></i></span></summary><div class="body">1월에 지급 액추에이터·매니퓰레이터 모델을 넣은 시뮬레이션으로 CAD, 제어 코드, 물성별 쥐는 틀을 준비해 5일은 조립과 시험에 씁니다. 1일차에는 액추에이터가 모델과 맞는지 응답·전류–토크·마찰·발열로 확인하고 그리퍼를 조립합니다. 2일차에는 매니퓰레이터에 달아 카메라와 힘 추정을 보정합니다. 3일차에는 물성별로 처음 시험하고, 어긋난 동작은 같은 명령으로 시뮬레이션과 비교해 틀과 제어 값을 고칩니다. 4일차에는 고친 값으로 다시 시험하고 내구 시험을 합니다. 5일차에는 물성별 성공률과 힘 오차를 측정하고 발표를 준비합니다.</div></details>
   <details data-k="plan-3" data-lim="300"><summary><span><span class="sec">수행 계획 3</span>주최 측에 요청할 지원 (선택)</span><span class="meter"><span><span class="mn">299</span> / 300자</span><i><b style="width:99.7%"></b></i></span></summary><div class="body">첫째, 링크와 손가락 부품 제작을 위해 3D 프린터와 PLA·TPU 필라멘트, 금속 핀, 소형 베어링, 나사 사용을 요청드립니다. 둘째, 전류와 손끝 힘의 관계를 보정하기 위한 전자저울이나 푸시풀 게이지를 요청드립니다. 셋째, 사전 설계와 시뮬레이션 준비를 위해 지급 액추에이터의 사양서, 외형 CAD, 시뮬레이션 모델과 매니퓰레이터의 장착 규격·통신 방식을 본선 전에 공유해 주시기를 바랍니다. 넷째, 고장에 대비해 예비 액추에이터 1–2개를 요청드립니다. 다섯째, 엄지 끝 감지용 초소형 서보 1개를 써도 되는지 확인 부탁드립니다.</div></details>
 </div></div>
 
 <div class="band" style="padding-top:0"><div class="wrap">
-  <p class="foot">지원서_문답.md(12-03)를 바탕으로 만든 팀 공유용 정리입니다. 그리퍼는 MIDAS Hand(UCLA RoMeLa, CERN-OHL-P-2.0) 공개 설계를 바탕으로 합니다. 설계 문서는 전체_흐름 폴더에 있습니다. 지원서 그림은 엄지 끝 마디 안에 작은 서보를 넣은 v8 CAD이고, 돌려 보는 3D 모델은 v5입니다.</p>
+  <p class="foot">지원서_문답.md(12-03)를 바탕으로 만든 팀 공유용 정리입니다. 그리퍼는 MIDAS Hand(UCLA RoMeLa, CERN-OHL-P-2.0) 공개 설계를 바탕으로 합니다. 설계 문서는 전체_흐름 폴더에 있습니다. 지원서 그림과 돌려 보는 모델은 엄지 맨 끝에 감지부를 넣은 CAD v10입니다.</p>
 </div></div>
+
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -685,17 +724,99 @@ const GR=[['P1 모형 넣기·실물 확인','제어','s.....r.'],['P2 하드웨
 $('gantt').innerHTML='<div class="h"></div>'+WK.map((w,i)=>`<div class="h">${i+1}주<br><small>${w}</small></div>`).join('')
   +'<div class="l">대회 일정</div>'+EV.map(e=>`<div class="ev">${e}</div>`).join('')
   +GR.map(r=>`<div class="l">${r[0]}<small>${r[1]}</small></div>`+[...r[2]].map(c=>`<div class="${c==='s'?'s':c==='r'?'r':''}">${c==='r'?'실물':''}</div>`).join('')).join('');
-/* ---------- 3D: 돌리기 · 분해 (부품 보기와 같은 v5 데이터) ---------- */
-const KINDS=[['모터','#e8590c'],['출력물','#b5bcc4'],['나사','#1c7ed6'],['핀','#7048e8'],['베어링','#0c8599'],['전자','#c2255c'],['패드 자리','#12b886']];
+/* ---------- 3D: 돌리기 · 분해 (CAD v10) ---------- */
+const KINDS=[['모터','#e8590c'],['출력물','#b5bcc4'],['나사','#1c7ed6'],['핀','#7048e8'],['베어링','#0c8599'],['전자','#c2255c'],['패드 자리','#8fd3b8'],['엄지 끝 감지부','#087f5b'],['감지 서보','#1c6fd1'],['감지 링크','#e8590c'],['판스프링','#f5b301']];
 const KC=Object.fromEntries(KINDS);
 const ZL={Palm_TPU_Palm:-2.2,Palm_Bottom:-1.1,Communication_Board:-0.3,PCB_Fixture:0.3,Palm_Wire_Fixture:0.7,Palm_Top:1.2,U2D2_Mounting_Lock:1.7,Palm_Cover:2.3,'CUI_PJ-102A-95_1':3.0,Palm_Cover_Cap:3.7};
 const DIR={엄지:[-1,-.25,0],검지:[-.25,1,0],중지:[0,1,0],약지:[.25,1,0],손바닥:[0,0,0]};
 const LOCS=['엄지','검지','중지','약지','손바닥'];
 const view=$('view');
-let P=[],M=[],scene=null,cam=null,ren=null,ctl=null,ex=0,sel=null;
-const draw=()=>{if(ren)ren.render(scene,cam)};
-const fit=dir=>{const vh=THREE.MathUtils.degToRad(cam.fov/2),hh=Math.atan(Math.tan(vh)*cam.aspect);cam.position.copy(ctl.target).addScaledVector(dir.normalize(),140*(1+.45*ex)/Math.sin(Math.min(vh,hh)));ctl.update();draw()};
-const setCam=k=>{const d=k==='back'?[0,-60,420]:k==='side'?[-430,40,-60]:[60,-170,-390];cam.up.set(0,1,0);ctl.target.set(-70,62,-10);fit(new THREE.Vector3(...d))};
+let P=[],M=[],thumbParts=[],thumbJoint=null,thumbView='mount',thumbMarkers=[],scene=null,cam=null,ren=null,ctl=null,ex=0,sel=null,cameraView='palm';
+const inThumb=p=>p.name.startsWith('T10_');
+const thumbShell=new Set(['T10_base','T10_wall','T10_pad_fixed']);
+const thumbViews={
+  mount:{
+    direction:[.61,.66,.44],radius:46,target:['joint','T10_cap'],
+    steps:[
+      ['joint',-35,20,'기존 엄지 끝 관절(IP)','이 관절 모터가 마지막 마디 전체를 굽힙니다.'],
+      ['T10_servo',35,4,'일체형 외피 안의 서보 수납부','외피와 고정 패드는 같은 둥근 단면에서 나눴고, 앞쪽은 끝마개 윤곽으로 좁아집니다. 내부에는 서보와 링크 공간이 있습니다.'],
+      ['T10_cap',-34,-21,'접촉하는 끝마개','기존 엄지 코를 3 mm 앞으로 옮긴 자리입니다. 붙인 상태에서 고정 외피와 0.3 mm 떨어져 있고, 길이 방향으로 최대 2 mm 움직입니다.'],
+    ],
+  },
+  drive:{
+    direction:[.61,.66,.44],radius:29,target:['T10_servo','T10_cap'],
+    steps:[
+      ['T10_servo',-38,28,'감지 서보','마지막 마디 안의 파란 서보가 폭 방향 출력축을 돌립니다.'],
+      ['T10_crank',32,33,'크랭크·세로 막대','출력축의 회전을 막대 움직임으로 바꿉니다.'],
+      ['T10_lever',41,-17,'ㄱ자 지레','덮개 쪽 고정 축을 중심으로 돌아 서보 위 연결 핀을 움직입니다.'],
+      ['T10_out_link',-35,-12,'끝마개로 가는 막대','서보 위를 지난 뒤 앞쪽에서 꺾여 끝마개 뒤 받침판의 핀을 밉니다.'],
+    ],
+  },
+  tip:{
+    direction:[.72,.47,.51],radius:16,target:['T10_cap','T10_anchor','T10_cap_pin'],
+    steps:[
+      ['T10_cap',-38,-31,'둥근 끝마개','받침판과 같이 움직이며 물체에 직접 닿습니다.'],
+      ['T10_cap_pin',35,-11,'받침판 핀','서보 쪽에서 온 ㄱ자 막대를 끝마개 뒤 받침판에 연결합니다.'],
+      ['T10_blades',-34,28,'판스프링 두 장','한쪽은 고정 받침, 반대쪽은 끝마개 뒤 받침판에 닿는 배치입니다. 끝마개가 앞으로 움직일 때 두 장이 함께 휘어 안내합니다.'],
+      ['T10_anchor',36,30,'고정 받침','마지막 마디 쪽에 남아 판스프링의 고정 쪽 끝을 받칩니다.'],
+    ],
+  },
+};
+const thumbPart=name=>name==='joint'?thumbJoint:thumbParts.find(p=>p.name===name);
+const markThumb=()=>{
+  $('thumb-overview').hidden=cameraView==='thumb';
+  $('thumb-steps').hidden=cameraView!=='thumb';
+  $('thumb-steps').replaceChildren();
+  $('thumb-markers').replaceChildren();
+  document.querySelectorAll('[data-thumb-view]').forEach(b=>b.setAttribute('aria-pressed',String(cameraView==='thumb'&&b.dataset.thumbView===thumbView)));
+  thumbMarkers=[];
+  if(cameraView!=='thumb')return;
+  thumbViews[thumbView].steps.forEach(([name,dx,dy,label,description],i)=>{
+    const row=document.createElement('li'), title=document.createElement('b');
+    title.textContent=label;
+    row.append(title,document.createTextNode(' '+description));
+    $('thumb-steps').append(row);
+    const point=document.createElement('span'), line=document.createElement('i'), number=document.createElement('b');
+    point.className='thumb-marker';
+    number.textContent=i+1;
+    number.style.transform=`translate(${dx-10}px,${dy-10}px)`;
+    line.style.width=`${Math.hypot(dx,dy)}px`;
+    line.style.transform=`rotate(${Math.atan2(dy,dx)}rad)`;
+    point.append(line,number);
+    $('thumb-markers').append(point);
+    thumbMarkers.push({point,part:thumbPart(name)});
+  });
+};
+const draw=()=>{
+  if(!ren)return;
+  ren.render(scene,cam);
+  for(const {part,point} of thumbMarkers){
+    const center=part.bodyCenter||part.c;
+    const v=new THREE.Vector3(...center.map((n,i)=>n+ex*part.off[i])).project(cam);
+    point.hidden=Math.abs(v.x)>.93||Math.abs(v.y)>.9||Math.abs(v.z)>1;
+    point.style.left=`${50+v.x*50}%`;
+    point.style.top=`${50-v.y*50}%`;
+  }
+};
+const fit=dir=>{
+  const vh=THREE.MathUtils.degToRad(cam.fov/2),hh=Math.atan(Math.tan(vh)*cam.aspect);
+  const thumb=cameraView==='thumb'?thumbViews[thumbView]:null;
+  if(thumb){
+    const targets=thumb.target.map(thumbPart);
+    ctl.target.set(...[0,1,2].map(i=>targets.reduce((sum,p)=>sum+p.c[i]+ex*p.off[i],0)/targets.length));
+  }
+  const radius=thumb?thumb.radius:140, expand=thumb?1+ex:1+.45*ex;
+  cam.position.copy(ctl.target).addScaledVector(dir.normalize(),radius*expand/Math.sin(Math.min(vh,hh)));
+  ctl.update();draw();
+};
+const camDirections={palm:[60,-170,-390],back:[0,-60,420],side:[-430,40,-60]};
+const setCam=k=>{
+  cameraView=k;
+  document.querySelectorAll('[data-cam]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.cam===k)));
+  cam.up.set(0,1,0);ctl.target.set(-70,62,-10);
+  markThumb();
+  fit(new THREE.Vector3(...(k==='thumb'?thumbViews[thumbView].direction:camDirections[k])));place();
+};
 const resize=()=>{const w=view.clientWidth,h=view.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=cam.position.clone().sub(ctl.target);fit(d.lengthSq()>0?d:new THREE.Vector3(60,-170,-390))};
 const offsets=()=>{
   const gc={};for(const l of LOCS){const q=P.filter(p=>p.loc===l);gc[l]=[0,1,2].map(i=>q.reduce((s,p)=>s+p.c[i],0)/Math.max(q.length,1))}
@@ -703,12 +824,31 @@ const offsets=()=>{
   for(const p of P){if(fast(p))continue;
     if(p.loc==='손바닥'){p.off=[0,0,(ZL[p.name]||0)*22];continue}
     const d=DIR[p.loc]||[0,0,0],n=Math.hypot(...d)||1,c=gc[p.loc];p.off=[0,1,2].map(i=>d[i]/n*45+(p.c[i]-c[i])*.35)}
-  for(const p of P){if(!fast(p))continue;const J=p.joins;
+  if(thumbParts.length){
+    const center=[0,1,2].map(i=>thumbParts.reduce((sum,p)=>sum+p.c[i],0)/thumbParts.length);
+    for(const p of thumbParts){
+      p.off=p.c.map((value,i)=>DIR.엄지[i]*45+(value-gc.엄지[i])*.35+(value-center[i])*.75);
+    }
+  }
+  for(const p of P){if(!fast(p)||inThumb(p))continue;const J=p.joins;
     const o=J.length?[0,1,2].map(i=>J.reduce((s,j)=>s+P[j].off[i],0)/J.length):[0,0,0];
     const jc=J.length?[0,1,2].map(i=>J.reduce((s,j)=>s+P[j].c[i],0)/J.length):p.c;
     const v=[0,1,2].map(i=>p.c[i]-jc[i]),n=Math.hypot(...v)||1;p.off=[0,1,2].map(i=>o[i]+v[i]/n*10)}
 };
-const place=()=>{for(const m of M){const o=m.userData.p.off;m.position.set(o[0]*ex,o[1]*ex,o[2]*ex);m.material.emissive.setHex(m.userData.p.id===sel?0x6a2c00:0)}draw()};
+const place=()=>{
+  for(const mesh of M){
+    const p=mesh.userData.p,o=p.off;
+    const inside=cameraView==='thumb'&&thumbView!=='mount';
+    mesh.visible=!(inside&&thumbView==='drive'&&thumbShell.has(p.name));
+    const seeThrough=inside&&thumbView==='tip'&&(thumbShell.has(p.name)||p.name==='T10_cap');
+    mesh.position.set(o[0]*ex,o[1]*ex,o[2]*ex);
+    mesh.material.transparent=seeThrough;
+    mesh.material.depthWrite=!seeThrough;
+    mesh.material.opacity=seeThrough?.18:1;
+    mesh.material.emissive.setHex(p.id===sel?0x6a2c00:0);
+  }
+  draw();
+};
 const showPick=p=>{const el=$('picked');if(!p){el.textContent='부품을 누르면 여기에 나옵니다.';return}
   el.innerHTML='';const b=document.createElement('b');b.textContent=p.kname+(p.role?' · '+p.role:'');const s=document.createElement('span');s.textContent=`${p.kind} · ${p.loc}`+(p.note?` · ${p.note}`:'');el.append(b,s)};
 const start3d=async()=>{
@@ -721,19 +861,39 @@ const start3d=async()=>{
   ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=false;ctl.addEventListener('change',draw);
   const ro=new ResizeObserver(resize);ro.observe(view);
   const get=(f,how)=>fetch(f).then(r=>{if(!r.ok)throw new Error(f+' '+r.status);return r[how]()});
-  const [js,txt]=await Promise.all([get('parts_v5.json','json'),get('mesh_v5_0.txt','text')]);
-  const bin=atob(txt.trim()),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);const buf=u8.buffer;
-  P=js.parts;offsets();
+  const embedded=$('gripper-model-data');
+  let buf;
+  if(embedded){
+    const data=JSON.parse(embedded.textContent);
+    P=data.parts;
+    const compressed=Uint8Array.from(atob(data.mesh),char=>char.charCodeAt(0));
+    const decoded=new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
+    buf=await new Response(decoded).arrayBuffer();
+  }else{
+    const [meta,mesh]=await Promise.all([get('parts_v10.json','json'),get('mesh_v10_0.bin','arrayBuffer')]);
+    P=meta.parts;buf=mesh;
+  }
+  thumbParts=P.filter(inThumb);
+  const cap=thumbPart('T10_cap');
+  thumbJoint=P.filter(p=>p.loc==='엄지'&&p.kind==='모터').reduce((nearest,p)=>{
+    const distance=q=>Math.hypot(...q.c.map((n,i)=>n-cap.c[i]));
+    return distance(p)<distance(nearest)?p:nearest;
+  });
+  offsets();
   for(const p of P){const m=p.m,I=m.w===2?new Uint16Array(buf,m.io,m.ni):new Uint32Array(buf,m.io,m.ni);
     const q=new Int16Array(buf,m.vo,m.nv*3),f=new Float32Array(q.length);for(let i=0;i<q.length;i++)f[i]=q[i]*.01;
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(f,3));g.setIndex(new THREE.BufferAttribute(I,1));g.computeVertexNormals();
     const mesh=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:new THREE.Color(KC[p.kind]||'#b5bcc4'),roughness:.65,metalness:p.kind==='나사'||p.kind==='핀'?.35:.05}));
+    if(p.name==='T10_servo'){
+      g.computeBoundingBox();
+      p.bodyCenter=g.boundingBox.getCenter(new THREE.Vector3()).toArray();
+    }
     mesh.userData.p=p;scene.add(mesh);M.push(mesh)}
   const kc=P.reduce((a,p)=>(a[p.kind]=(a[p.kind]||0)+1,a),{});
-  $('legend').innerHTML=KINDS.filter(([k])=>kc[k]).map(([k,c])=>`<span><i style="background:${c}"></i>${k} ${kc[k]}</span>`).join('');
-  $('load').hidden=true;resize();setCam('palm');place();
+  $('legend').innerHTML=KINDS.filter(([k])=>kc[k]).map(([k,c])=>`<span><i style="background:${c}"></i>${k==='판스프링'?'판스프링 2장':k+' '+kc[k]}</span>`).join('');
+  $('load').hidden=true;resize();setCam('palm');
   const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),tip=$('tip');
-  const pick=e=>{const r=ren.domElement.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);const h=ray.intersectObjects(M);return h.length?h[0].object.userData.p:null};
+  const pick=e=>{const r=ren.domElement.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v2,cam);const h=ray.intersectObjects(M);return h.find(hit=>hit.object.visible&&!hit.object.material.transparent)?.object.userData.p||null};
   let down=null,raf=0;
   ren.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
   ren.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<5){const p=pick(e);sel=p?p.id:null;showPick(p);place()}down=null});
@@ -741,7 +901,11 @@ const start3d=async()=>{
     const r=view.getBoundingClientRect();tip.textContent=p.kname;tip.style.left=Math.min(e.clientX-r.left+12,r.width-180)+'px';tip.style.top=(e.clientY-r.top+14)+'px';tip.hidden=false})});
   ren.domElement.addEventListener('pointerleave',()=>{tip.hidden=true});
   document.querySelectorAll('[data-cam]').forEach(b=>b.onclick=()=>setCam(b.dataset.cam));
-  $('reset').onclick=()=>{ex=0;sel=null;$('explode').value=0;$('exv').textContent='0 %';showPick(null);setCam('palm');place()};
+  document.querySelectorAll('[data-thumb-view]').forEach(b=>b.onclick=()=>{
+    thumbView=b.dataset.thumbView;
+    setCam('thumb');
+  });
+  $('reset').onclick=()=>{ex=0;sel=null;$('explode').value=0;$('exv').textContent='0 %';showPick(null);setCam('palm')};
   $('explode').oninput=e=>{ex=e.target.value/100;$('exv').textContent=e.target.value+' %';fit(cam.position.clone().sub(ctl.target));place()};
 };
 start3d().catch(e=>{$('load').textContent='3D를 불러오지 못했습니다: '+e.message});
